@@ -1,0 +1,2317 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Gate 1\072 Project Requirements \055 Candidate Semantic Matching System)
+/Author (Team FITSYNC)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 5
+/Kids [ 4 0 R 9 0 R 12 0 R 15 0 R 18 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 7 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 10983
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.356863 .4 .470588 rg
+BT 1 0 0 1 51.02362 28.34646 Tm (Candidate Semantic Matching System  |  Team FITSYNC  |  Gate 1) Tj T* ET
+BT 1 0 0 1 518.9 28.34646 Tm (Page 1) Tj T* ET
+.772549 .811765 .878431 RG
+n 51.02362 39.68504 m 544.252 39.68504 l S
+Q
+q
+1 0 0 1 57.02362 765.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 21 Tf 25 TL (Gate 1: Project Requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 752.5354 cm
+q
+.356863 .4 .470588 rg
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 13 TL (Candidate Semantic Matching System | Theme 2: Search and Ranking System) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 746.5354 cm
+q
+.145098 .388235 .921569 rg
+n 0 2 493.2283 -2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 6 5 Tm  T* ET
+q
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 742.5354 cm
+Q
+q
+1 0 0 1 57.02362 713.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (1. Team Details) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 638.9354 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 54.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Team ID / Name) Tj T* ET
+Q
+Q
+q
+1 0 0 1 90.03937 54.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FITSYNC) Tj T* ET
+Q
+Q
+q
+1 0 0 1 265.7874 54.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Division) Tj T* ET
+Q
+Q
+q
+1 0 0 1 333.8189 54.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (A) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Project Title) Tj T* ET
+Q
+Q
+q
+1 0 0 1 90.03937 23.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Candidate Semantic Matching System) Tj T* (\(based on Item Matching System\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 265.7874 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Theme) Tj T* ET
+Q
+Q
+q
+1 0 0 1 333.8189 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Theme 2: Search and Ranking System) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Faculty Mentor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 90.03937 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Prof. Shivayogi Hublikar) Tj T* ET
+Q
+Q
+q
+1 0 0 1 265.7874 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Team Leader) Tj T* ET
+Q
+Q
+q
+1 0 0 1 333.8189 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Yash) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 69.6 m 493.2283 69.6 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 69.6 l S
+n 493.2283 0 m 493.2283 69.6 l S
+n 0 50.2 m 493.2283 50.2 l S
+n 0 19.4 m 493.2283 19.4 l S
+n 85.03937 0 m 85.03937 69.6 l S
+n 260.7874 0 m 260.7874 69.6 l S
+n 328.8189 0 m 328.8189 69.6 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 633.9354 cm
+Q
+q
+1 0 0 1 51.02362 536.9354 cm
+q
+.121569 .176471 .301961 rg
+n 0 97 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 58.2 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 19.4 493.2283 -19.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 81.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Team Member) Tj T* ET
+Q
+Q
+q
+1 0 0 1 146.7323 81.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (USN) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260.1181 81.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Role / Engine) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 62.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Yash \(Team Leader\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 146.7323 62.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (01FE24BCA030) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260.1181 62.2 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (Engine 2: Logic & Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 42.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Manikanta) Tj T* ET
+Q
+Q
+q
+1 0 0 1 146.7323 42.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (01FE24BCA035) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260.1181 42.8 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (Engine 1: Data & Integrity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 23.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Samarth) Tj T* ET
+Q
+Q
+q
+1 0 0 1 146.7323 23.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (01FE24BCA054) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260.1181 23.4 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (Engine 3: Interface & Access) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Dhruv) Tj T* ET
+Q
+Q
+q
+1 0 0 1 146.7323 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (01FE24BCA050) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260.1181 4 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (Engine 4: Testing & Validation) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 97 m 493.2283 97 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 97 l S
+n 493.2283 0 m 493.2283 97 l S
+n 0 77.6 m 493.2283 77.6 l S
+n 0 58.2 m 493.2283 58.2 l S
+n 0 38.8 m 493.2283 38.8 l S
+n 0 19.4 m 493.2283 19.4 l S
+n 141.7323 0 m 141.7323 97 l S
+n 255.1181 0 m 255.1181 97 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 507.9354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (2. Problem Statement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 411.9354 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 81.7 Tm /F1 9.3 Tf 13 TL (Job portals and placement systems match candidates with exact-keyword SQL LIKE queries, which compare) Tj T* (characters rather than meaning. A student whose profile says "Node.js" is missed when a job asks for "Backend) Tj T* (JavaScript", so qualified candidates are wrongly excluded. Databases also return matching rows in storage order) Tj T* (unless told otherwise, and no relevance score exists, so recruiters must sift through unranked results. Equally) Tj T* (suitable candidates are therefore ordered arbitrarily, which is unfair to them. This project builds a semantic matching) Tj T* (system that ranks candidates by cosine similarity with deterministic tie-breaking, and measures its speed on 100) Tj T* (versus 10,000 records.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 382.9354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (3. Objectives) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 351.9354 cm
+q
+BT 1 0 0 1 2 16.7 Tm /F1 10 Tf 12 TL .105882 .133333 .2 rg (\177) Tj ET
+BT 1 0 0 1 12 16.7 Tm 13 TL /F2 9.3 Tf .105882 .133333 .2 rg (O1.) Tj /F1 9.3 Tf ( Replace SQL LIKE search with semantic matching, using vector embeddings of candidate skills and job) Tj T* (descriptions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 336.4354 cm
+q
+BT 1 0 0 1 2 3.7 Tm /F1 10 Tf 12 TL .105882 .133333 .2 rg (\177) Tj ET
+BT 1 0 0 1 12 3.7 Tm 13 TL /F2 9.3 Tf .105882 .133333 .2 rg (O2.) Tj /F1 9.3 Tf ( Rank candidates by cosine similarity scores computed in memory, never by database row order.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 307.9354 cm
+q
+BT 1 0 0 1 2 16.7 Tm /F1 10 Tf 12 TL .105882 .133333 .2 rg (\177) Tj ET
+BT 1 0 0 1 12 16.7 Tm 13 TL /F2 9.3 Tf .105882 .133333 .2 rg (O3.) Tj /F1 9.3 Tf ( Apply deterministic tie-breaking \(GPA, then graduation year, then candidate ID\) so identical scores always) Tj T* (rank the same way.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 279.4354 cm
+q
+BT 1 0 0 1 2 16.7 Tm /F1 10 Tf 12 TL .105882 .133333 .2 rg (\177) Tj ET
+BT 1 0 0 1 12 16.7 Tm 13 TL /F2 9.3 Tf .105882 .133333 .2 rg (O4.) Tj /F1 9.3 Tf ( Provide a recruiter dashboard that combines semantic search with filters such as minimum GPA and shows) Tj T* (each candidate's similarity score.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 250.9354 cm
+q
+BT 1 0 0 1 2 16.7 Tm /F1 10 Tf 12 TL .105882 .133333 .2 rg (\177) Tj ET
+BT 1 0 0 1 12 16.7 Tm 13 TL /F2 9.3 Tf .105882 .133333 .2 rg (O5.) Tj /F1 9.3 Tf ( Measure query time on 100 versus 10,000 records, with and without database indexes, and prove ranking) Tj T* (correctness with automated test suites.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 221.9354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (4. Functional Requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 183.9354 cm
+q
+BT 1 0 0 1 0 24.8 Tm -0.087445 Tw 11 TL /F1 8.2 Tf .356863 .4 .470588 rg (Definitions used below: ) Tj /F2 8.2 Tf (similarity score) Tj /F1 8.2 Tf ( = cosine similarity between the query vector and a candidate vector, shown as a percentage) Tj T* 0 Tw -0.012169 Tw (\(score x 100, rounded to 1 decimal\). ) Tj /F2 8.2 Tf (Equal score) Tj /F1 8.2 Tf ( = scores that are identical after rounding to 4 decimal places. GPA is on a 10-point) Tj T* 0 Tw (scale. All data is synthetic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 179.9354 cm
+Q
+q
+1 0 0 1 51.02362 79.53543 cm
+q
+.121569 .176471 .301961 rg
+n 0 100.4 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 50.2 493.2283 -19.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 85 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (FR ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 85 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Requirement / Feature) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 85 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Engine) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 65.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 54.2 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall allow a user to add, edit and view ) Tj /F2 8.6 Tf (candidate records) Tj /F1 8.6 Tf ( \(ID, name, skills, summary,) Tj T* (GPA, graduation year\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 65.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 34.8 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall allow a user to add, edit and view ) Tj /F2 8.6 Tf (job postings) Tj /F1 8.6 Tf ( \(ID, title, required skills, description\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 4 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall ) Tj /F2 8.6 Tf (validate all inputs) Tj /F1 8.6 Tf ( and reject invalid data with a clear message: GPA outside) Tj T* (0.0-10.0, missing required fields, duplicate IDs, empty search query.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (1) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 100.4 m 493.2283 100.4 l S
+n 0 0 m 0 100.4 l S
+n 493.2283 0 m 493.2283 100.4 l S
+n 0 0 m 493.2283 0 l S
+n 0 81 m 493.2283 81 l S
+n 0 50.2 m 493.2283 50.2 l S
+n 0 30.8 m 493.2283 30.8 l S
+n 42.51969 0 m 42.51969 100.4 l S
+n 442.2047 0 m 442.2047 100.4 l S
+Q
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.176471 0.301961 RG
+1.6 w
+n
+17.00787 17.00787 561.2599 807.8741 re
+S
+0.5 w
+n
+22.67717 22.67717 549.9213 796.5355 re
+S
+Q
+
+endstream
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/Contents 10 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 11 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+10 0 obj
+<<
+/Length 11025
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.356863 .4 .470588 rg
+BT 1 0 0 1 51.02362 28.34646 Tm (Candidate Semantic Matching System  |  Team FITSYNC  |  Gate 1) Tj T* ET
+BT 1 0 0 1 518.9 28.34646 Tm (Page 2) Tj T* ET
+.772549 .811765 .878431 RG
+n 51.02362 39.68504 m 544.252 39.68504 l S
+Q
+q
+1 0 0 1 51.02362 451.7354 cm
+q
+.121569 .176471 .301961 rg
+n 0 338.8 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 319.4 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 257.8 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 184.8 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 123.2 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 61.6 493.2283 -30.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 323.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (FR ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 323.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Requirement / Feature) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 323.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Engine) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 304 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 292.6 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall ) Tj /F2 8.6 Tf (generate a vector embedding) Tj /F1 8.6 Tf ( with an NLP model \(e.g. SentenceTransformers\)) Tj T* (when a candidate or job record is created or edited, and store it with the record.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 304 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (1, 2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 273.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 261.8 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall accept a free-text query or a selected job posting, convert it to an embedding, and) Tj T* (compute its ) Tj /F2 8.6 Tf (cosine similarity) Tj /F1 8.6 Tf ( against all stored candidate embeddings in memory.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 273.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 242.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-06) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 231 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall ) Tj /F2 8.6 Tf (rank candidates by similarity score) Tj /F1 8.6 Tf (, highest first, and return the top K results) Tj T* (\(default K = 10, configurable\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 242.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 211.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 188.8 cm
+q
+BT 1 0 0 1 0 25.6 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall apply a ) Tj /F2 8.6 Tf (deterministic tie-break) Tj /F1 8.6 Tf ( for equal scores, in application code: higher GPA) Tj T* (first, then earlier graduation year, then lower candidate ID. The database shall never decide the final) Tj T* (order.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 211.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 169.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 158 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall let the recruiter apply a ) Tj /F2 8.6 Tf (minimum GPA filter) Tj /F1 8.6 Tf ( together with the semantic search,) Tj T* (removing all candidates below that GPA from the ranked list.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 169.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (2, 3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 138.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-09) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 127.2 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The ) Tj /F2 8.6 Tf (recruiter dashboard) Tj /F1 8.6 Tf ( shall show, for each result: rank, name, skills, GPA, graduation year and) Tj T* (similarity percentage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 138.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 96.4 cm
+q
+BT 1 0 0 1 0 14.2 Tm -0.088744 Tw 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The dashboard shall show a ) Tj /F2 8.6 Tf (baseline comparison) Tj /F1 8.6 Tf (: the result of an equivalent SQL LIKE query beside) Tj T* 0 Tw (the semantic result for the same search.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-11) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 65.6 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall ) Tj /F2 8.6 Tf (generate synthetic datasets) Tj /F1 8.6 Tf ( of 100 and 10,000 unique candidate records \(and) Tj T* (sample job postings\) for testing.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (1, 4) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 34.8 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall include a ) Tj /F2 8.6 Tf (benchmark module) Tj /F1 8.6 Tf ( that measures and stores query times at 100 and) Tj T* (10,000 records, with and without database indexes, and displays the results.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (4) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-13) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 4 cm
+q
+BT 1 0 0 1 0 14.2 Tm 11.4 TL /F1 8.6 Tf .105882 .133333 .2 rg (The system shall expose a ) Tj /F2 8.6 Tf (REST API) Tj /F1 8.6 Tf ( \(search, candidates, jobs, benchmark\) that connects the) Tj T* (dashboard to the scoring engine, returning JSON and error codes for invalid requests.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 447.2047 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (3) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 338.8 m 493.2283 338.8 l S
+n 0 319.4 m 0 338.8 l S
+n 0 0 m 0 319.4 l S
+n 493.2283 319.4 m 493.2283 338.8 l S
+n 493.2283 0 m 493.2283 319.4 l S
+n 0 0 m 493.2283 0 l S
+n 0 319.4 m 493.2283 319.4 l S
+n 42.51969 319.4 m 42.51969 338.8 l S
+n 442.2047 319.4 m 442.2047 338.8 l S
+n 0 288.6 m 493.2283 288.6 l S
+n 0 257.8 m 493.2283 257.8 l S
+n 0 227 m 493.2283 227 l S
+n 0 184.8 m 493.2283 184.8 l S
+n 0 154 m 493.2283 154 l S
+n 0 123.2 m 493.2283 123.2 l S
+n 0 92.4 m 493.2283 92.4 l S
+n 0 61.6 m 493.2283 61.6 l S
+n 0 30.8 m 493.2283 30.8 l S
+n 42.51969 0 m 42.51969 319.4 l S
+n 442.2047 0 m 442.2047 319.4 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 440.7354 cm
+q
+BT 1 0 0 1 0 2.8 Tm 11 TL /F1 8.2 Tf .356863 .4 .470588 rg (Engine column: 1 Data & Integrity, 2 Logic & Rule, 3 Interface & Access, 4 Testing & Validation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 411.7354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (5. Non-Functional Requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 199.1354 cm
+q
+.121569 .176471 .301961 rg
+n 0 207.6 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 146 493.2283 -42.2 re f*
+.933333 .952941 .984314 rg
+n 0 61.6 493.2283 -30.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 192.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 192.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Category) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 192.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Requirement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 172.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (NFR-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 172.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Performance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 150 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (A search \(query embedding, scoring, ranking\) over 10,000 candidate records shall return in) Tj T* (under 3 seconds. Candidate embeddings are precomputed and the NLP model is loaded) Tj T* (once at startup.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (NFR-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Security / Privacy) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (The system shall use only synthetic, anonymized data, so no real student personal data is) Tj T* (stored or shown. All database queries shall be parameterized and all inputs validated to) Tj T* (prevent injection.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 88.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (NFR-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 88.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Usability) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 65.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (The dashboard shall show the similarity percentage next to every result so the recruiter can) Tj T* (see why a candidate ranked where they did, and shall provide labelled search and filter) Tj T* (controls on one screen.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (NFR-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Reliability) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL -0.11069 Tw (The same query on the same data shall return the identical ordered list on every run. Invalid) Tj T* 0 Tw (input shall produce an error message, never a crash or a partial save.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (NFR-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.35433 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Maintainability /) Tj T* (Testability) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (The code shall be organised into classes and modules \(Candidate, Job, Embedder, Scorer,) Tj T* (Ranker, API handlers\) so each can be unit tested on its own.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 207.6 m 493.2283 207.6 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 207.6 l S
+n 493.2283 0 m 493.2283 207.6 l S
+n 0 188.2 m 493.2283 188.2 l S
+n 0 146 m 493.2283 146 l S
+n 0 103.8 m 493.2283 103.8 l S
+n 0 61.6 m 493.2283 61.6 l S
+n 0 30.8 m 493.2283 30.8 l S
+n 45.35433 0 m 45.35433 207.6 l S
+n 136.063 0 m 136.063 207.6 l S
+Q
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.176471 0.301961 RG
+1.6 w
+n
+17.00787 17.00787 561.2599 807.8741 re
+S
+0.5 w
+n
+22.67717 22.67717 549.9213 796.5355 re
+S
+Q
+
+endstream
+endobj
+11 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 14 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 9625
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.356863 .4 .470588 rg
+BT 1 0 0 1 51.02362 28.34646 Tm (Candidate Semantic Matching System  |  Team FITSYNC  |  Gate 1) Tj T* ET
+BT 1 0 0 1 518.9 28.34646 Tm (Page 3) Tj T* ET
+.772549 .811765 .878431 RG
+n 51.02362 39.68504 m 544.252 39.68504 l S
+Q
+q
+1 0 0 1 57.02362 773.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (6. Acceptance Criteria) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 288.3354 cm
+q
+.121569 .176471 .301961 rg
+n 0 480.2 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 418.6 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 334.2 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 261.2 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 188.2 493.2283 -42.2 re f*
+.933333 .952941 .984314 rg
+n 0 115.2 493.2283 -42.2 re f*
+.933333 .952941 .984314 rg
+n 0 42.2 493.2283 -42.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 464.8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (AC ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 464.8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Verifies) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 464.8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Test) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 464.8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Expected result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 445.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 445.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-04, FR-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 422.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (Search "Backend JavaScript" where a candidate) Tj T* (lists "Node.js, Express" and the word "Backend") Tj T* (appears nowhere in their profile.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 434 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (That candidate appears in the top 10. The) Tj T* (same search with SQL LIKE returns 0 rows.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 403.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 403.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-06, FR-09) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 391.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Run a search where candidate A scores 95% and) Tj T* (candidate B scores 80%.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 391.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (A is listed above B, and the scores show as) Tj T* (95.0% and 80.0%.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 372.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 372.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 338.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 37 Tm /F1 8.6 Tf 11.4 TL (Insert two candidates with identical skills text,) Tj T* (GPA 8.9 and 8.2, in reverse order \(8.2 first\).) Tj T* (Repeat with equal GPA and graduation years) Tj T* (2025 / 2026, then with everything equal.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 349.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (GPA 8.9 first; then year 2025 first; then lower) Tj T* (candidate ID first, regardless of insertion) Tj T* (order.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 318.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 307.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-07,) Tj T* (NFR-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 307.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Run the same query 20 times, including a pair of) Tj T* (identical profiles.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 307.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (All 20 runs return exactly the same ordered) Tj T* (list of candidate IDs.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 288 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 288 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 276.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Search with minimum GPA 8.0, then without the) Tj T* (filter.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 265.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (Every filtered result has GPA of at least 8.0,) Tj T* (and the filtered list is a subset of the unfiltered) Tj T* (list in the same relative order.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 245.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-06) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 245.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 234.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Submit GPA 11, GPA -1, a blank name, a) Tj T* (duplicate ID and an empty query.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 234.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Each is rejected with a specific message and) Tj T* (nothing is saved.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 215 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 203.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-01, FR-02,) Tj T* (FR-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 215 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Add a new candidate and a new job.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 192.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (Each has a stored embedding of the model's) Tj T* (expected length, and the candidate appears) Tj T* (in search results immediately.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 172.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 161.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-12,) Tj T* (NFR-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 161.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Run the benchmark at 100 and 10,000 records,) Tj T* (with and without indexes.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 150 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (Four timing results are stored and displayed,) Tj T* (and a full search at 10,000 records takes) Tj T* (under 3 seconds.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-09) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-11) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Generate both datasets.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 119.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Exactly 100 and 10,000 unique records are) Tj T* (created and every record is synthetic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 99.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 99.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 88.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Run the same search through the comparison) Tj T* (panel.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (The SQL LIKE result and the semantic result) Tj T* (are shown side by side, and the semantic list) Tj T* (contains candidates the LIKE list misses.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 57.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-11) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 57.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-13) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Call the search API with a valid request and with) Tj T* (an invalid one.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Valid: 200 with ranked JSON including) Tj T* (scores. Invalid: 400 with an error message.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (T2-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Make the database return rows in random order) Tj T* (and re-run a search.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 313.1827 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (The ranked output is unchanged, which) Tj T* (shows the order is decided by the application) Tj T* (and not by database order.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 480.2 m 493.2283 480.2 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 480.2 l S
+n 493.2283 0 m 493.2283 480.2 l S
+n 0 460.8 m 493.2283 460.8 l S
+n 0 418.6 m 493.2283 418.6 l S
+n 0 387.8 m 493.2283 387.8 l S
+n 0 334.2 m 493.2283 334.2 l S
+n 0 303.4 m 493.2283 303.4 l S
+n 0 261.2 m 493.2283 261.2 l S
+n 0 230.4 m 493.2283 230.4 l S
+n 0 188.2 m 493.2283 188.2 l S
+n 0 146 m 493.2283 146 l S
+n 0 115.2 m 493.2283 115.2 l S
+n 0 73 m 493.2283 73 l S
+n 0 42.2 m 493.2283 42.2 l S
+n 39.68504 0 m 39.68504 480.2 l S
+n 107.7165 0 m 107.7165 480.2 l S
+n 308.1827 0 m 308.1827 480.2 l S
+Q
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.176471 0.301961 RG
+1.6 w
+n
+17.00787 17.00787 561.2599 807.8741 re
+S
+0.5 w
+n
+22.67717 22.67717 549.9213 796.5355 re
+S
+Q
+
+endstream
+endobj
+14 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+15 0 obj
+<<
+/Contents 16 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 17 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+16 0 obj
+<<
+/Length 11956
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.356863 .4 .470588 rg
+BT 1 0 0 1 51.02362 28.34646 Tm (Candidate Semantic Matching System  |  Team FITSYNC  |  Gate 1) Tj T* ET
+BT 1 0 0 1 518.9 28.34646 Tm (Page 4) Tj T* ET
+.772549 .811765 .878431 RG
+n 51.02362 39.68504 m 544.252 39.68504 l S
+Q
+q
+1 0 0 1 57.02362 773.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (7. Use Cases / User Stories) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 541.5354 cm
+q
+.121569 .176471 .301961 rg
+n 0 227 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 176.8 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 103.8 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 42.2 493.2283 -42.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 211.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Role) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 211.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (User story) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 211.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (FRs) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 192.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Recruiter) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 180.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (As a recruiter, I want to search for a concept such as "Data Science" so that I find) Tj T* (candidates who wrote "Machine Learning" on their resume.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 180.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-05, FR-06,) Tj T* (FR-09) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 161.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Recruiter) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 150 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (As a recruiter, I want to set a minimum GPA along with my search so that only) Tj T* (candidates who meet the baseline requirement are ranked.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 161.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Placement officer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (As a placement officer, I want results ranked by relevance with a fixed tie-break so) Tj T* (that the most suitable students are reviewed first and equal students are treated) Tj T* (fairly.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 130.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-06, FR-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 88.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Placement officer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (As a placement officer, I want to add and correct candidate and job records so that) Tj T* (the data used for matching stays valid.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-01, FR-02,) Tj T* (FR-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 57.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (Student) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL -0.01722 Tw (As a student, I want my "Node.js" skills to match "Backend JavaScript" jobs so that I) Tj T* 0 Tw (am not excluded because of different wording.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 57.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-04, FR-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (System evaluator) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.37008 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 25.6 Tm /F1 8.6 Tf 11.4 TL (As a system evaluator, I want to see the benchmark times for 100 and 10,000) Tj T* (records, with and without indexes, so that I can verify how the system performs at) Tj T* (scale.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 413.189 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-11, FR-12) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 227 m 493.2283 227 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 227 l S
+n 493.2283 0 m 493.2283 227 l S
+n 0 207.6 m 493.2283 207.6 l S
+n 0 176.8 m 493.2283 176.8 l S
+n 0 146 m 493.2283 146 l S
+n 0 103.8 m 493.2283 103.8 l S
+n 0 73 m 493.2283 73 l S
+n 0 42.2 m 493.2283 42.2 l S
+n 79.37008 0 m 79.37008 227 l S
+n 408.189 0 m 408.189 227 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 512.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (8. Theme-Specific Requirements \(Theme 2: Search and Ranking System\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 361.5354 cm
+q
+.121569 .176471 .301961 rg
+n 0 146 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 84.4 493.2283 -42.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 130.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 130.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Requirement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 339.4882 130.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Met by) Tj T* ET
+Q
+Q
+q
+1 0 0 1 424.5276 130.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Verified by) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 111.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (T2-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 88.4 cm
+q
+BT 1 0 0 1 0 25.6 Tm 11.4 TL /F2 8.6 Tf .105882 .133333 .2 rg (Concept over keyword.) Tj /F1 8.6 Tf ( The system shall find candidates by meaning) Tj T* (using a custom search mechanism \(embeddings and cosine similarity\) and) Tj T* (shall not rely on a standard SQL LIKE query for matching.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 339.4882 99.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (FR-04, FR-05,) Tj T* (FR-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 424.5276 111.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-01, AC-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 69 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (T2-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 46.2 cm
+q
+BT 1 0 0 1 0 25.6 Tm 11.4 TL /F2 8.6 Tf .105882 .133333 .2 rg (Algorithmic order.) Tj /F1 8.6 Tf ( The system shall decide the order of results itself) Tj T* (\(similarity score, then the tie-break rule\) and shall be shown to be) Tj T* (independent of the database's default row order or ORDER BY.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 339.4882 69 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-06, FR-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 424.5276 57.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (AC-02, AC-03,) Tj T* (AC-04, AC-12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (T2-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.68504 4 cm
+q
+BT 1 0 0 1 0 25.6 Tm 11.4 TL /F2 8.6 Tf .105882 .133333 .2 rg (Performance measurement.) Tj /F1 8.6 Tf ( The system shall measure and document) Tj T* -0.007421 Tw (whether a database index makes search faster as the data grows from 100) Tj T* 0 Tw (to 10,000 records, reporting the result whether or not it helps.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 339.4882 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-11, FR-12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 424.5276 26.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-08, AC-09) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 146 m 493.2283 146 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 146 l S
+n 493.2283 0 m 493.2283 146 l S
+n 0 126.6 m 493.2283 126.6 l S
+n 0 84.4 m 493.2283 84.4 l S
+n 0 42.2 m 493.2283 42.2 l S
+n 39.68504 0 m 39.68504 146 l S
+n 334.4882 0 m 334.4882 146 l S
+n 419.5276 0 m 419.5276 146 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 332.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (9. Requirement Traceability) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.02362 92.53543 cm
+q
+.121569 .176471 .301961 rg
+n 0 235 493.2283 -19.4 re f*
+.933333 .952941 .984314 rg
+n 0 184.8 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 123.2 493.2283 -30.8 re f*
+.933333 .952941 .984314 rg
+n 0 61.6 493.2283 -30.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 219.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Stakeholder need / problem) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 219.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 219.6 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.8 Tm /F2 8.6 Tf 11.4 TL (Acceptance criteria) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 188.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Recruiters and students lose matches because of) Tj T* (vocabulary mismatch in SQL LIKE search.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 200.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-04, FR-05, FR-10, T2-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 200.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-01, AC-07, AC-10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 158 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Equally qualified candidates are ordered arbitrarily by) Tj T* (insertion order.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 169.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-06, FR-07, T2-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 158 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (AC-02, AC-03, AC-04,) Tj T* (AC-12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 127.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Recruiters need baseline requirements \(minimum GPA\)) Tj T* (enforced along with skills.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 138.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 138.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 96.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Recruiters need to understand why a candidate ranked) Tj T* (where they did.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-09, NFR-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 107.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 65.6 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (Matching data must be valid and free of real personal) Tj T* (data.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-01, FR-02, FR-03, NFR-02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 77 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-06, AC-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 34.8 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (The assessment panel needs evidence that the system) Tj T* (works at scale and whether indexing helps.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-11, FR-12, NFR-01, T2-03) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 46.2 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-08, AC-09) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 14.2 Tm /F1 8.6 Tf 11.4 TL (The interface and scoring engine must work together) Tj T* (reliably.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 231.885 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (FR-13, NFR-04) Tj T* ET
+Q
+Q
+q
+1 0 0 1 379.8535 15.4 cm
+q
+.105882 .133333 .2 rg
+BT 1 0 0 1 0 2.8 Tm /F1 8.6 Tf 11.4 TL (AC-04, AC-11) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.772549 .811765 .878431 RG
+.5 w
+n 0 235 m 493.2283 235 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 235 l S
+n 493.2283 0 m 493.2283 235 l S
+n 0 215.6 m 493.2283 215.6 l S
+n 0 184.8 m 493.2283 184.8 l S
+n 0 154 m 493.2283 154 l S
+n 0 123.2 m 493.2283 123.2 l S
+n 0 92.4 m 493.2283 92.4 l S
+n 0 61.6 m 493.2283 61.6 l S
+n 0 30.8 m 493.2283 30.8 l S
+n 226.885 0 m 226.885 235 l S
+n 374.8535 0 m 374.8535 235 l S
+Q
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.176471 0.301961 RG
+1.6 w
+n
+17.00787 17.00787 561.2599 807.8741 re
+S
+0.5 w
+n
+22.67717 22.67717 549.9213 796.5355 re
+S
+Q
+
+endstream
+endobj
+17 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+18 0 obj
+<<
+/Contents 19 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 20 0 R
+/F2 8 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+19 0 obj
+<<
+/Length 2119
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.356863 .4 .470588 rg
+BT 1 0 0 1 51.02362 28.34646 Tm (Candidate Semantic Matching System  |  Team FITSYNC  |  Gate 1) Tj T* ET
+BT 1 0 0 1 518.9 28.34646 Tm (Page 5) Tj T* ET
+.772549 .811765 .878431 RG
+n 51.02362 39.68504 m 544.252 39.68504 l S
+Q
+q
+1 0 0 1 57.02362 773.5354 cm
+q
+.121569 .176471 .301961 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (10. Gate 1 Checklist) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 755.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (Functional requirements are listed with IDs \(FR-01 to FR-13\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 739.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (Non-functional requirements are included \(NFR-01 to NFR-05\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 723.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (Acceptance criteria are defined \(AC-01 to AC-12\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 707.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (User roles and use cases are explained \(Section 7\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 691.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (Requirements are linked to stakeholder needs \(Section 9\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 675.5354 cm
+q
+BT 1 0 0 1 0 3.7 Tm /F2 9 Tf 10.8 TL .145098 .388235 .921569 rg ([x]) Tj ET
+.105882 .133333 .2 rg
+BT 1 0 0 1 20 3.7 Tm /F1 9.3 Tf 13 TL (Three theme-specific requirements are addressed \(T2-01 to T2-03\).) Tj T* ET
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.176471 0.301961 RG
+1.6 w
+n
+17.00787 17.00787 561.2599 807.8741 re
+S
+0.5 w
+n
+22.67717 22.67717 549.9213 796.5355 re
+S
+Q
+
+endstream
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000158 00000 n 
+0000000244 00000 n 
+0000000293 00000 n 
+0000000536 00000 n 
+0000011572 00000 n 
+0000011679 00000 n 
+0000011786 00000 n 
+0000011898 00000 n 
+0000012143 00000 n 
+0000023222 00000 n 
+0000023330 00000 n 
+0000023576 00000 n 
+0000033254 00000 n 
+0000033362 00000 n 
+0000033608 00000 n 
+0000045618 00000 n 
+0000045726 00000 n 
+0000045972 00000 n 
+0000048144 00000 n 
+trailer
+<<
+/Size 21
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+48252
+%%EOF
