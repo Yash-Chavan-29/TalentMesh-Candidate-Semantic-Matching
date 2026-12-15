@@ -7,3 +7,5 @@ data/*.db
 .venv/
 venv/
 .DS_Store
+
+~$*
