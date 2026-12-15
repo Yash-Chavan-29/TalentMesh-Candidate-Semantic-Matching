@@ -2,6 +2,7 @@
 
 > **24EBCP302 Mini Project · Theme 2: Search and Ranking System**  
 > **Department of Computer Applications (BCA), KLE Technological University, Hubballi**  
+> **Live App:** https://talentmesh-candidate-semantic-match.vercel.app  
 > *"Why does this result come first — did you decide that, or did the database?"*
 
 **TalentMesh** replaces brittle exact-keyword `SQL LIKE` queries and arbitrary database row ordering with **128-d semantic vector embeddings**, **in-memory cosine similarity scoring**, **deterministic 4-key tie-breaking** via a hand-built `TopKMinHeap`, and **100 vs. 10,000-row performance benchmarking** (`13/13 PyTests Passing`).
