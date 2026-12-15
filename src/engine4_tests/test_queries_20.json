@@ -1,0 +1,22 @@
+[
+  {"id": "Q01", "query": "Backend JavaScript", "expected_skill_token": "Node.js"},
+  {"id": "Q02", "query": "Server-side JS REST APIs", "expected_skill_token": "Node.js"},
+  {"id": "Q03", "query": "Data Science Predictive Modeling", "expected_skill_token": "Machine Learning"},
+  {"id": "Q04", "query": "Predictive Classification Python", "expected_skill_token": "Machine Learning"},
+  {"id": "Q05", "query": "Relational Database Indexing", "expected_skill_token": "PostgreSQL"},
+  {"id": "Q06", "query": "SQL Schema Normalization", "expected_skill_token": "DBMS"},
+  {"id": "Q07", "query": "UI Engineering TypeScript", "expected_skill_token": "React"},
+  {"id": "Q08", "query": "Responsive Web Interface", "expected_skill_token": "React"},
+  {"id": "Q09", "query": "Container Orchestration Cloud", "expected_skill_token": "Kubernetes"},
+  {"id": "Q10", "query": "Automated Cloud Delivery", "expected_skill_token": "Docker"},
+  {"id": "Q11", "query": "Enterprise JVM Microservices", "expected_skill_token": "Spring Boot"},
+  {"id": "Q12", "query": "Natural Language Processing Embeddings", "expected_skill_token": "NLP"},
+  {"id": "Q13", "query": "Vector Search Cosine Retrieval", "expected_skill_token": "Embeddings"},
+  {"id": "Q14", "query": "Automation Testing Regression", "expected_skill_token": "Pytest"},
+  {"id": "Q15", "query": "QA Boundary Verification", "expected_skill_token": "Selenium"},
+  {"id": "Q16", "query": "Streaming Data Pipeline ETL", "expected_skill_token": "Kafka"},
+  {"id": "Q17", "query": "Cross-Platform Mobile App", "expected_skill_token": "Flutter"},
+  {"id": "Q18", "query": "Native Android Kotlin", "expected_skill_token": "Android"},
+  {"id": "Q19", "query": "Design Systems Wireframing", "expected_skill_token": "Figma"},
+  {"id": "Q20", "query": "AppSec Vulnerability Auditing", "expected_skill_token": "OWASP"}
+]
