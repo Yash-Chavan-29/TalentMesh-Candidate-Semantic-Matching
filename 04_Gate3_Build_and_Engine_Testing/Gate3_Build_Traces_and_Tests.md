@@ -27,7 +27,7 @@ Query: **`"Backend JavaScript"`** (`128-d` L2-normalized vectors, `round(sim, 4)
 
 ---
 
-## A3. Automated Test Table (`pytest src/engine4_tests/test_suite.py -v` — 13/13 Passing)
+## A3. Automated Test Table (`pytest src/engine4_tests/test_suite.py -v` — 14/14 Passing)
 
 | Test ID | Verifies | Scenario | Expected | Actual | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -44,3 +44,4 @@ Query: **`"Backend JavaScript"`** (`128-d` L2-normalized vectors, `round(sim, 4)
 | `AC-12` | `T2-02` | `ORDER BY RANDOM()` vs normal | Identical ranked output | 5/5 identical | **PASS** |
 | `20-Query` | Theme 2 KPI | 20 fixed queries (`test_queries_20.json`) | `>= 80%` (`16/20`) in top 5 | `>= 16/20` passed | **PASS** |
 | `UI Smoke` | `Engine 3` | `/`, `/static/styles.css`, `/static/app.js`, `/api/overview` | `HTTP 200` | Passed | **PASS** |
+| `Real-Time CRUD` | `FR-01,02,13` | `DELETE /api/candidates/{id}` & `DELETE /api/jobs/{id}` | `200` then `404` | Passed | **PASS** |

@@ -219,6 +219,11 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "embedding_dim": saved.embedding_dim,
         }
 
+    @app.delete("/api/candidates/{candidate_id}")
+    async def delete_candidate(candidate_id: int) -> Dict[str, Any]:
+        db.delete_candidate(candidate_id)
+        return {"status": "DELETED", "candidate_id": candidate_id}
+
     @app.get("/api/jobs")
     async def list_jobs() -> Dict[str, Any]:
         return {"items": db.list_jobs()}
@@ -278,6 +283,11 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             )
         )
         return {"status": "UPDATED", "job_id": saved.job_id, "embedding_dim": saved.embedding_dim}
+
+    @app.delete("/api/jobs/{job_id}")
+    async def delete_job(job_id: int) -> Dict[str, Any]:
+        db.delete_job(job_id)
+        return {"status": "DELETED", "job_id": job_id}
 
     @app.post("/api/benchmark/run")
     async def run_benchmark(payload: BenchmarkPayload) -> Dict[str, Any]:

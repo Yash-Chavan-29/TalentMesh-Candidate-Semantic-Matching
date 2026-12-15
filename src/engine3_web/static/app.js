@@ -394,12 +394,27 @@ function openCandidateDrawer(c) {
       <p class="bento-sub">${escapeHtml(c.summary || 'No summary provided.')}</p>
     </div>
 
-    <button type="button" class="btn-subtle" id="drawerEditCandBtn">Edit Candidate Profile</button>
+    <div class="btn-row">
+      <button type="button" class="btn-subtle" id="drawerEditCandBtn">Edit Profile</button>
+      <button type="button" class="btn-subtle" id="drawerTestCandBtn">Test in Search Lab</button>
+      <button type="button" class="btn-subtle" id="drawerDeleteCandBtn" style="color:var(--err-ink);">Delete</button>
+    </div>
   `;
 
   document.getElementById('drawerEditCandBtn').addEventListener('click', () => {
     closeCandidateDrawer();
     openCandidateModal('edit', c);
+  });
+  document.getElementById('drawerTestCandBtn').addEventListener('click', () => {
+    closeCandidateDrawer();
+    document.getElementById('labQueryInput').value = c.skills;
+    document.getElementById('labJobSelect').value = '';
+    switchView('search');
+    executeSearch({ query: c.skills, min_gpa: 0, top_k: 10, source: 'lab' });
+  });
+  document.getElementById('drawerDeleteCandBtn').addEventListener('click', async () => {
+    await deleteCandidateById(c.candidate_id, c.name);
+    closeCandidateDrawer();
   });
 
   document.getElementById('drawerBackdrop').classList.add('open');
@@ -431,10 +446,25 @@ function renderCandidatesTableRows(items) {
       <td>${Number(c.gpa).toFixed(2)}</td>
       <td>${c.graduation_year}</td>
       <td><span class="mono-chip">${c.embedding_dim}d</span></td>
-      <td><button type="button" class="link-gold edit-cand-btn" data-cid="${c.candidate_id}">Edit</button></td>
+      <td>
+        <div class="btn-row">
+          <button type="button" class="link-gold test-cand-btn" data-skills="${escapeHtml(c.skills)}">Test</button>
+          <button type="button" class="link-gold edit-cand-btn" data-cid="${c.candidate_id}">Edit</button>
+          <button type="button" class="link-gold del-cand-btn" data-cid="${c.candidate_id}" data-name="${escapeHtml(c.name)}" style="color:var(--err-ink);">Delete</button>
+        </div>
+      </td>
     </tr>`
     )
     .join('');
+
+  tbody.querySelectorAll('.test-cand-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('labQueryInput').value = btn.dataset.skills;
+      document.getElementById('labJobSelect').value = '';
+      switchView('search');
+      executeSearch({ query: btn.dataset.skills, min_gpa: 0, top_k: 10, source: 'lab' });
+    });
+  });
 
   tbody.querySelectorAll('.edit-cand-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -442,6 +472,30 @@ function renderCandidatesTableRows(items) {
       openCandidateModal('edit', c);
     });
   });
+
+  tbody.querySelectorAll('.del-cand-btn').forEach((btn) => {
+    btn.addEventListener('click', () => deleteCandidateById(Number(btn.dataset.cid), btn.dataset.name));
+  });
+}
+
+async function deleteCandidateById(cid, name) {
+  try {
+    await apiFetch(`/api/candidates/${cid}`, { method: 'DELETE' });
+    await refreshOverview();
+    if (state.currentView === 'candidates') await loadCandidatesTable();
+    if (state.lastSearch) {
+      await executeSearch({
+        query: state.lastSearch.query,
+        job_id: state.lastSearch.job_id,
+        min_gpa: state.lastSearch.min_gpa,
+        top_k: state.lastSearch.top_k,
+        source: 'home',
+      });
+    }
+    showToast(`Deleted candidate #${cid} (${name}).`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
 }
 
 function openCandidateModal(mode = 'create', cand = null) {
@@ -479,13 +533,29 @@ function renderJobsGrid() {
       <h3>${escapeHtml(j.title)}</h3>
       <p class="bento-sub" style="margin:6px 0 12px;">${escapeHtml(j.description || 'No description.')}</p>
       <div class="skill-tags" style="margin-bottom:14px;">${renderSkillTags(j.required_skills, 4)}</div>
-      <button type="button" class="action-submit-btn match-job-btn" data-jid="${j.job_id}" style="width:100%;justify-content:center;">
-        <span>Find Best Matches</span>
-        <span>&rarr;</span>
-      </button>
+      <div class="btn-row">
+        <button type="button" class="action-submit-btn match-job-btn" data-jid="${j.job_id}" style="flex:1;justify-content:center;">
+          <span>Find Best Matches</span>
+          <span>&rarr;</span>
+        </button>
+        <button type="button" class="btn-subtle del-job-btn" data-jid="${j.job_id}" style="color:var(--err-ink);">Delete</button>
+      </div>
     </div>`
     )
     .join('');
+
+  grid.querySelectorAll('.del-job-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await apiFetch(`/api/jobs/${btn.dataset.jid}`, { method: 'DELETE' });
+        await loadJobs();
+        await refreshOverview();
+        showToast(`Deleted Job #${btn.dataset.jid}.`);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+  });
 
   grid.querySelectorAll('.match-job-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

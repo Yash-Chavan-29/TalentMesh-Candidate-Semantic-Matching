@@ -148,6 +148,12 @@ class DatabaseManager:
             raise EntityNotFoundError(f"Candidate {candidate_id} not found.")
         return self._row_to_candidate(row)
 
+    def delete_candidate(self, candidate_id: int) -> None:
+        with self._connect() as conn:
+            cur = conn.execute("DELETE FROM candidate WHERE candidate_id = ?;", (int(candidate_id),))
+            if cur.rowcount == 0:
+                raise EntityNotFoundError(f"Candidate {candidate_id} not found.")
+
     def list_candidates(self, limit: int = 100, offset: int = 0, min_gpa: Optional[float] = None) -> List[Dict[str, Any]]:
         query = (
             "SELECT candidate_id, name, branch, skills, summary, gpa, graduation_year, embedding_dim, is_synthetic, created_at "
@@ -309,6 +315,12 @@ class DatabaseManager:
         if row is None:
             raise EntityNotFoundError(f"Job posting {job_id} not found.")
         return self._row_to_job(row)
+
+    def delete_job(self, job_id: int) -> None:
+        with self._connect() as conn:
+            cur = conn.execute("DELETE FROM job_posting WHERE job_id = ?;", (int(job_id),))
+            if cur.rowcount == 0:
+                raise EntityNotFoundError(f"Job posting {job_id} not found.")
 
     def list_jobs(self) -> List[Dict[str, Any]]:
         with self._connect() as conn:

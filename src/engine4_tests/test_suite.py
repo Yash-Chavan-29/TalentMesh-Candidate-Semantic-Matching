@@ -254,3 +254,35 @@ def test_frontend_static_assets_and_overview_endpoint(env) -> None:
     assert ov.status_code == 200
     assert ov.json()["total_candidates"] == 100
     assert ov.json()["total_jobs"] == 8
+
+
+def test_realtime_delete_candidate_and_job(env) -> None:
+    """Verify real-time DELETE /api/candidates/{id} and DELETE /api/jobs/{id}."""
+    _, client, db, _, _ = env
+    client.post(
+        "/api/candidates",
+        json={
+            "candidate_id": 8888,
+            "name": "Temp Candidate",
+            "skills": "Python, FastAPI",
+            "summary": "Temporary test record.",
+            "gpa": 8.5,
+            "graduation_year": 2025,
+        },
+    )
+    assert client.delete("/api/candidates/8888").status_code == 200
+    assert client.get("/api/candidates/8888").status_code == 404
+    assert client.delete("/api/candidates/8888").status_code == 404
+
+    client.post(
+        "/api/jobs",
+        json={
+            "job_id": 999,
+            "title": "Temp Job",
+            "required_skills": "Python",
+            "description": "Temp",
+            "min_gpa": 7.0,
+        },
+    )
+    assert client.delete("/api/jobs/999").status_code == 200
+    assert client.delete("/api/jobs/999").status_code == 404

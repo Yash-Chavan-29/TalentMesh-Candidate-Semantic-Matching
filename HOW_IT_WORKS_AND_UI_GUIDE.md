@@ -65,10 +65,13 @@
 - **Candidates Tab (`#view-candidates`):**
   - **`Seed 100` / `Seed 10,000`** → `POST /api/datasets/seed`: Atomically replaces `candidate` table with 100 or 10,000 synthetic pre-embedded profiles and applies B-tree indexes.
   - **`+ Add Candidate`** → Opens modal; **`Save & Generate Vector`** calls `POST /api/candidates` (or `PUT /api/candidates/{id}` on **Edit**). Rejects `GPA < 0` or `> 10`, blank name, or duplicate ID with `HTTP 400`/`409` inline error (`AC-06`).
+  - **`Test`** (per row & in Drawer) → Jumps to Search Lab and runs semantic search against that candidate's skills so you can immediately verify their live ranking.
+  - **`Delete`** (per row & in Drawer) → Calls `DELETE /api/candidates/{id}`, removes the record in real time, and refreshes Overview counts and Search results.
   - **Filter Input (`#candFilterInput`)**: Live client-side filter over visible rows by name, skill, or branch.
 - **Job Roles Tab (`#view-jobs`):**
   - **`+ Add Job Posting`** → `POST /api/jobs`: Validates title/skills/min_gpa, encodes job text into a 128-d vector, and stores in `job_posting`.
   - **`Find Best Matches →`** on any job card: Switches to Search Lab, pre-selects that `job_id` + `min_gpa`, and runs semantic search.
+  - **`Delete`** on any job card → Calls `DELETE /api/jobs/{id}` and refreshes the job grid and Overview KPIs.
 - **Benchmarks Tab (`#view-benchmarks`):**
   - **`Run 4-Matrix Benchmark`** → `POST /api/benchmark/run`: Tests `100` & `10,000` rows with indexes dropped vs. applied, verifying `< 3,000 ms` (`NFR-01`) and printing the `T2-03` index analysis.
 - **Architecture Tab (`#view-about`):**
