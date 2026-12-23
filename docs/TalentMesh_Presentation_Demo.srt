@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:05,500
+[1 / 9 · Introduction] Hi everyone, I am Yash Chavan (01FE24BCA030), and this is TalentMesh — our Candidate Semantic Matching System built under Theme 2.
+
+2
+00:00:05,500 --> 00:00:10,500
+[2 / 9 · Overview Dashboard] Instead of using only SQL LIKE keywords, TalentMesh scores candidates in memory with 128-d semantic vectors and deterministic ranking.
+
+3
+00:00:10,500 --> 00:00:15,000
+[3 / 9 · Light & Dark Themes] We designed both Obsidian Dark and Warm Linen Light themes so evaluators and recruiters can inspect results comfortably.
+
+4
+00:00:15,000 --> 00:00:21,500
+[4 / 9 · Search Lab (T2-01)] Searching 'Backend JavaScript' finds Node.js and Express candidates from our 16 concept lists that literal SQL LIKE completely misses.
+
+5
+00:00:21,500 --> 00:00:27,500
+[5 / 9 · 4-Key Tie-Break (T2-02)] Our hand-built TopKMinHeap sorts in O(N log K) by score_4dp, GPA, graduation year, and ID — independent of SQL row order.
+
+6
+00:00:27,500 --> 00:00:33,000
+[6 / 9 · Candidates CRUD] Here coordinators can add, edit, test in Search Lab, or delete profiles in real time, guarded by SQLite CHECK(gpa 0..10) constraints.
+
+7
+00:00:33,000 --> 00:00:38,000
+[7 / 9 · Job Roles] Job Roles lets recruiters pick any opening with a minimum GPA threshold and instantly rank matching candidates.
+
+8
+00:00:38,000 --> 00:00:43,500
+[8 / 9 · Performance Benchmarks] Benchmarks compares 100 vs 10,000 records with and without B-tree indexes — running in ~110 ms, far under the 3-second target.
+
+9
+00:00:43,500 --> 00:00:50,000
+[9 / 9 · 4-Engine Architecture & Team] Four cleanly separated engines owned by Manikanta (E1), Yash (E2), Samarth (E3), and Dhruv (E4). Live on Vercel and GitHub — thank you!
