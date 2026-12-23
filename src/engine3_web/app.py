@@ -351,6 +351,7 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "candidate_id": saved.candidate_id,
             "name": saved.name,
             "embedding_dim": saved.embedding_dim,
+            "total_candidates": db.count_candidates(),
             "concepts": embedder.explain_concepts(saved.to_embedding_text(), top_n=4),
         }
 
@@ -411,7 +412,11 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
     @app.delete("/api/candidates/{candidate_id}")
     async def delete_candidate(candidate_id: int) -> Dict[str, Any]:
         db.delete_candidate(candidate_id)
-        return {"status": "DELETED", "candidate_id": candidate_id}
+        return {
+            "status": "DELETED",
+            "candidate_id": candidate_id,
+            "total_candidates": db.count_candidates(),
+        }
 
     @app.get("/api/jobs")
     async def list_jobs() -> Dict[str, Any]:

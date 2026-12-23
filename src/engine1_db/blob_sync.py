@@ -36,6 +36,7 @@ class BlobSQLiteSync:
         self.store_id = _extract_store_id(self.token) if self.token else None
         self.enabled = bool(self.token and self.store_id)
         self._etag: Optional[str] = None
+        self._last_push_monotonic: float = 0.0
         self.last_error: Optional[str] = None
         self.last_pull_status: Optional[int] = None
         self.last_push_status: Optional[int] = None
@@ -54,6 +55,9 @@ class BlobSQLiteSync:
         Returns True if the local file was updated, False otherwise.
         """
         if not self.enabled:
+            return False
+        # Avoid clobbering a just-written local DB with a briefly stale edge copy
+        if self._last_push_monotonic and (time.monotonic() - self._last_push_monotonic) < 2.5 and self.local_path.exists():
             return False
         headers = {
             **self._auth_headers(),
@@ -117,6 +121,7 @@ class BlobSQLiteSync:
                 return False
             # Clear cached etag so subsequent reads verify against the latest blob
             self._etag = None
+            self._last_push_monotonic = time.monotonic()
             self.last_error = None
             return True
         except Exception as exc:

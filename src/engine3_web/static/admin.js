@@ -200,6 +200,8 @@ window.testCand = async (id) => {
 window.deleteCand = async (id) => {
   const res = await fetch(`/api/candidates/${id}`, { method: "DELETE" });
   if (res.ok) {
+    const d = await res.json();
+    if (typeof d.total_candidates === "number") $("kCands").textContent = d.total_candidates;
     toast(`Deleted candidate #${id}`);
     await Promise.all([loadCandidates(), loadOverview()]);
   } else {
@@ -250,6 +252,7 @@ function openAddCandidateModal() {
     const d = await res.json();
     if (res.ok) {
       closeModal();
+      if (typeof d.total_candidates === "number") $("kCands").textContent = d.total_candidates;
       toast(`Added Candidate #${d.candidate_id}`);
       await Promise.all([loadCandidates(), loadOverview()]);
     } else {
