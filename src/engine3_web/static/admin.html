@@ -29,35 +29,102 @@
     </div>
   </header>
 
-  <section id="loginView" class="login-shell">
-    <div class="card">
-      <div style="text-align:center;margin-bottom:22px;">
-        <div class="hero-eyebrow" style="margin-bottom:6px;">Placement Admin Access</div>
-        <h1 style="font-size:26px;margin:0 0 6px;letter-spacing:-0.025em;">Sign in to TalentMesh</h1>
-        <p style="font-size:13.5px;color:var(--ink-secondary);margin:0;">Manage candidates, job roles, semantic search, and benchmarks.</p>
+  <section id="loginView" class="admin-login-wrap">
+    <div class="admin-login-bento">
+      <div class="admin-login-visual">
+        <div class="bento-top-pill" style="position:static;align-self:flex-start;">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Placement Admin Access</span>
+        </div>
+        <div>
+          <h2>Hire with signal,<br />not guesswork.</h2>
+          <p>Inspect ranked candidate vectors, run deterministic Top-K comparisons, and audit live 10k-record benchmarks.</p>
+          <div class="login-stat-row">
+            <span class="login-stat-pill">128-d Vectors</span>
+            <span class="login-stat-pill">Top-K Min-Heap</span>
+            <span class="login-stat-pill">SQLite B-Tree</span>
+          </div>
+        </div>
+        <img src="/static/images/side_matching.jpg" alt="Team reviewing candidate profiles on a laptop" />
       </div>
-      <div id="loginError"></div>
-      <form id="loginForm">
-        <div class="field" style="margin-bottom:14px;">
-          <label for="admUser">Username</label>
-          <input id="admUser" type="text" autocomplete="username" value="admin" required />
+
+      <div class="admin-login-form">
+        <div style="margin-bottom:22px;">
+          <div class="hero-eyebrow" style="margin-bottom:6px;">TalentMesh Console</div>
+          <h1 style="font-size:26px;margin:0 0 6px;letter-spacing:-0.025em;">Sign in to Admin</h1>
+          <p style="font-size:13.5px;color:var(--ink-secondary);margin:0;">Manage candidates, job roles, semantic search, and benchmarks.</p>
         </div>
-        <div class="field" style="margin-bottom:18px;">
-          <label for="admPass">Password</label>
-          <input id="admPass" type="password" autocomplete="current-password" placeholder="Enter password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
-      </form>
-      <p class="hint" style="text-align:center;margin:14px 0 0;">Default demo credentials: <code>admin</code> / <code>talentmesh2026</code></p>
+        <div id="loginError"></div>
+        <form id="loginForm">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="admUser">Username</label>
+            <input id="admUser" type="text" autocomplete="username" value="admin" required />
+          </div>
+          <div class="field" style="margin-bottom:18px;">
+            <label for="admPass">Password</label>
+            <input id="admPass" type="password" autocomplete="current-password" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        </form>
+        <p class="hint" style="text-align:center;margin:16px 0 0;">Default demo credentials: <code>admin</code> / <code>talentmesh2026</code></p>
+      </div>
     </div>
   </section>
 
   <main id="adminApp" class="container-wide" hidden>
-    <div class="grid-4" style="margin-bottom:24px;">
-      <div class="kpi-card"><div class="k-label">Total Candidates</div><div class="k-val" id="kCands">—</div></div>
-      <div class="kpi-card"><div class="k-label">Open Job Roles</div><div class="k-val" id="kJobs">—</div></div>
-      <div class="kpi-card"><div class="k-label">Avg Search Latency</div><div class="k-val" id="kMs">—</div></div>
-      <div class="kpi-card"><div class="k-label">Vector / Index</div><div class="k-val" id="kIdx" style="font-size:18px;padding-top:4px;">128-d · ON</div></div>
+    <div class="admin-hero-bento">
+      <div class="admin-hero-banner">
+        <img id="adminParallaxImg" src="/static/images/hero_talent.jpg" alt="Engineering hiring team collaborating in a bright studio" />
+        <div class="hero-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Live Semantic Console</span>
+        </div>
+        <h1>Placement Command Center</h1>
+        <p>Compare semantic ranking against SQL baselines, manage candidate submissions in real time, and validate Engine 4 scale benchmarks.</p>
+        <div class="bento-actions">
+          <button type="button" class="btn btn-white btn-sm" id="heroAddCandBtn">+ Add Candidate</button>
+          <button type="button" class="btn btn-glass btn-sm" id="heroBenchBtn">Run Benchmarks</button>
+        </div>
+      </div>
+
+      <div class="admin-kpi-grid">
+        <div class="kpi-bento">
+          <div class="kpi-top">
+            <span class="k-label">Total Candidates</span>
+            <span class="kpi-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </span>
+          </div>
+          <div class="k-val" id="kCands">—</div>
+        </div>
+        <div class="kpi-bento">
+          <div class="kpi-top">
+            <span class="k-label">Open Job Roles</span>
+            <span class="kpi-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+            </span>
+          </div>
+          <div class="k-val" id="kJobs">—</div>
+        </div>
+        <div class="kpi-bento featured">
+          <div class="kpi-top">
+            <span class="k-label">Avg Search Latency</span>
+            <span class="kpi-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </span>
+          </div>
+          <div class="k-val" id="kMs">—</div>
+        </div>
+        <div class="kpi-bento">
+          <div class="kpi-top">
+            <span class="k-label">Vector / Index</span>
+            <span class="kpi-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            </span>
+          </div>
+          <div class="k-val" id="kIdx" style="font-size:18px;padding-top:4px;">128-d · ON</div>
+        </div>
+      </div>
     </div>
 
     <section id="tab-search" class="admin-view active">
@@ -178,6 +245,28 @@
     <section id="tab-arch" class="admin-view">
       <h1 class="page-title">System Architecture &amp; Team</h1>
       <p class="page-sub">24EBCP302 Mini Project · Theme 2: Search and Ranking System · KLE Technological University, Hubballi.</p>
+      <div class="pipeline-strip">
+        <div class="pipe-node">
+          <div class="pipe-step">STAGE 01</div>
+          <div class="pipe-title">Engine 1 · DBMS</div>
+          <div class="pipe-sub">SQLite 3NF + B-Tree</div>
+        </div>
+        <div class="pipe-node lead">
+          <div class="pipe-step">STAGE 02 · LEAD</div>
+          <div class="pipe-title">Engine 2 · Logic</div>
+          <div class="pipe-sub">128-d Vector + Min-Heap</div>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-step">STAGE 03</div>
+          <div class="pipe-title">Engine 3 · Web</div>
+          <div class="pipe-sub">FastAPI + HMAC Auth</div>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-step">STAGE 04</div>
+          <div class="pipe-title">Engine 4 · Testing</div>
+          <div class="pipe-sub">PyTest + 10k Benchmarks</div>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="card">
           <div class="section-label">Engine 1 — Data &amp; Integrity (DBMS)</div>

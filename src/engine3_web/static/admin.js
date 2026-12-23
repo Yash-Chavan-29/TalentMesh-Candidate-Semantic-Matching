@@ -377,7 +377,29 @@ function renderBenchRows(rows) {
     : `<tr><td colspan="7" class="hint" style="text-align:center;padding:20px;">No benchmark runs yet. Click Run 100 vs 10k Matrix above.</td></tr>`;
 }
 
+function initAdminMotion() {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+  const img = $("adminParallaxImg");
+  if (!img) return;
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY || 0, 520);
+        img.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0) scale(1.04)`;
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+}
+
 initTheme();
+initAdminMotion();
 $("modalCloseBtn").addEventListener("click", closeModal);
 $("modalBackdrop").addEventListener("click", (e) => { if (e.target === $("modalBackdrop")) closeModal(); });
 document.querySelectorAll(".nav-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
@@ -388,6 +410,8 @@ $("sJob").addEventListener("change", () => {
   runSearch();
 });
 $("openAddCandBtn").addEventListener("click", openAddCandidateModal);
+if ($("heroAddCandBtn")) $("heroAddCandBtn").addEventListener("click", openAddCandidateModal);
+if ($("heroBenchBtn")) $("heroBenchBtn").addEventListener("click", () => switchTab("benchmarks"));
 $("openAddJobBtn").addEventListener("click", openAddJobModal);
 $("runBenchBtn").addEventListener("click", runBench);
 $("loginForm").addEventListener("submit", async (e) => {
