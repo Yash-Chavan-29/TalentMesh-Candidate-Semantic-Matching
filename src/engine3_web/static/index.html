@@ -22,15 +22,85 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-eyebrow">Candidate Semantic Matching System</div>
-      <h1>Showcase your skills.<br />Match the right role.</h1>
-      <p>Share your detailed technical background, projects, and strengths. Our 128-dimensional semantic engine scores your profile against open roles instantly—no keyword guessing.</p>
+    <section class="bento-hero reveal in-view">
+      <div class="bento-photo">
+        <img class="bento-photo-img" id="heroParallaxImg" src="/static/images/hero_talent.jpg" alt="Software engineers collaborating in a bright modern workspace" />
+        <div class="bento-top-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>128-d Semantic Engine</span>
+        </div>
+        <div class="bento-photo-content">
+          <h1>Match Talent,<br />Beyond Keywords.</h1>
+          <p>Share your detailed technical stack, projects, and strengths. Our deterministic semantic engine scores your profile against open roles instantly.</p>
+          <div class="bento-actions">
+            <a href="#profile-section" class="btn btn-white">Submit Profile</a>
+            <a href="#how-it-works" class="btn btn-glass">How It Works</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="bento-side">
+        <div class="bento-side-top">
+          <p>Recruiters review ranked candidates, run live semantic queries, and verify Engine 4 scale benchmarks in real time.</p>
+          <a href="/admin" class="circle-arrow" aria-label="Open Admin Console" title="Open Admin Console">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+        <div class="bento-side-img">
+          <img src="/static/images/side_matching.jpg" alt="Recruiter and candidate reviewing technical portfolio on a laptop" />
+        </div>
+        <div class="bento-side-foot">
+          <h2>Candidate<br />Semantic Matching</h2>
+          <span>4-Engine Pipeline</span>
+        </div>
+      </aside>
     </section>
+
+    <section id="how-it-works" class="pillars-section reveal">
+      <div class="pillars-hdr">
+        <h2>How TalentMesh Works</h2>
+        <a href="#profile-section">Build your profile &darr;</a>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card reveal delay-1">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+          </div>
+          <h3>Semantic Vectors</h3>
+          <p>Maps candidate skills across 16 curated concept lists into a normalized 128-dimensional vector.</p>
+        </article>
+        <article class="pillar-card featured reveal delay-2">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3>Deterministic Ranking</h3>
+          <p>Hand-built Top-K Min-Heap orders matches with exact 4-tier tie-breaking on score, CGPA, year, and ID.</p>
+        </article>
+        <article class="pillar-card reveal delay-3">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          </div>
+          <h3>Real-Time Sync</h3>
+          <p>Submitted profiles persist immediately in SQLite and appear at the top of the Admin Console.</p>
+        </article>
+        <article class="pillar-card reveal delay-3">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7 16v-4"></path><path d="M12 16V8"></path><path d="M17 16v-6"></path></svg>
+          </div>
+          <h3>Proven Scale</h3>
+          <p>Automated Engine 4 tests and latency benchmarks validate ranking speed up to 10,000+ profiles.</p>
+        </article>
+      </div>
+    </section>
+
+    <div id="profile-section" class="reveal" style="margin-bottom:14px;">
+      <h2 class="page-title">Build Your Candidate Profile</h2>
+      <p class="page-sub" style="margin-bottom:0;">Enter your academic and technical background to save your profile and preview matching roles.</p>
+    </div>
 
     <div id="statusBanner"></div>
 
-    <form id="profileForm" class="card" novalidate>
+    <form id="profileForm" class="card reveal" novalidate>
       <div class="section-label">1. Personal &amp; Academic Details</div>
       <div class="grid-3">
         <div class="field">
