@@ -13,6 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from src.engine1_db.blob_sync import BlobSQLiteSync
 from src.engine1_db.db_manager import DatabaseManager
 from src.engine1_db.synthetic_generator import generate_candidates, generate_jobs
 from src.engine2_logic.embedder import Embedder
@@ -117,22 +118,52 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
     app = FastAPI(title="TalentMesh — Candidate Semantic Matching System", version="1.0.0")
 
     resolved_db = Path(db_path) if db_path else DEFAULT_DB_PATH
+    blob_sync = BlobSQLiteSync(resolved_db) if db_path is None else BlobSQLiteSync(resolved_db, token="")
+    if blob_sync.enabled:
+        blob_sync.pull_if_newer(force=True)
+
     embedder = Embedder()
     db = DatabaseManager(resolved_db)
     ranker = CandidateRanker(db, embedder)
     benchmark_runner = BenchmarkRunner(db, embedder)
 
+    seeded = False
     if auto_seed:
         if db.count_candidates() == 0:
             db.bulk_replace_candidates(generate_candidates(seed_count, embedder, seed=42))
             db.apply_indexes()
+            seeded = True
         if db.count_jobs() == 0:
             db.bulk_replace_jobs(generate_jobs(embedder))
+            seeded = True
+    if seeded and blob_sync.enabled:
+        blob_sync.push()
 
     app.state.embedder = embedder
     app.state.db = db
     app.state.ranker = ranker
     app.state.benchmark_runner = benchmark_runner
+    app.state.blob_sync = blob_sync
+
+    @app.middleware("http")
+    async def persistence_and_nocache_middleware(request: Request, call_next):
+        path = request.url.path
+        is_api = path.startswith("/api/")
+        is_write = request.method in ("POST", "PUT", "DELETE") and (
+            path.startswith("/api/candidates")
+            or path.startswith("/api/jobs")
+            or path == "/api/datasets/seed"
+        )
+        if is_api and blob_sync.enabled and not path.startswith("/api/admin/"):
+            blob_sync.pull_if_newer()
+            db._init_schema()
+        response = await call_next(request)
+        if is_write and response.status_code < 400 and blob_sync.enabled:
+            blob_sync.push()
+        if is_api:
+            response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+            response.headers["Pragma"] = "no-cache"
+        return response
 
     @app.exception_handler(DomainError)
     async def domain_error_handler(_: Request, exc: DomainError) -> JSONResponse:
@@ -215,6 +246,8 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "embedding_dim": embedder.dim,
             "candidates": db.count_candidates(),
             "jobs": db.count_jobs(),
+            "persistent_storage": blob_sync.enabled,
+            "storage_error": blob_sync.last_error,
         }
 
     @app.get("/api/overview")

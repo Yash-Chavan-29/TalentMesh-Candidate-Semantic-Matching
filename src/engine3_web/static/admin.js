@@ -62,7 +62,7 @@ async function showAdmin() {
 }
 
 async function loadOverview() {
-  const res = await fetch("/api/overview");
+  const res = await fetch("/api/overview", { cache: "no-store" });
   const d = await res.json();
   $("kCands").textContent = d.total_candidates;
   $("kJobs").textContent = d.total_jobs;
@@ -140,8 +140,9 @@ async function runSearch() {
 }
 
 async function loadCandidates() {
-  const res = await fetch("/api/candidates?limit=150");
+  const res = await fetch("/api/candidates?limit=150", { cache: "no-store" });
   const d = await res.json();
+  if (typeof d.total === "number") $("kCands").textContent = d.total;
   const tbody = $("candTableBody");
   tbody.innerHTML = (d.items || []).map((c) => `
     <tr>
@@ -200,8 +201,7 @@ window.deleteCand = async (id) => {
   const res = await fetch(`/api/candidates/${id}`, { method: "DELETE" });
   if (res.ok) {
     toast(`Deleted candidate #${id}`);
-    loadCandidates();
-    loadOverview();
+    await Promise.all([loadCandidates(), loadOverview()]);
   } else {
     const d = await res.json();
     toast(d.error || "Delete failed.");
@@ -251,8 +251,7 @@ function openAddCandidateModal() {
     if (res.ok) {
       closeModal();
       toast(`Added Candidate #${d.candidate_id}`);
-      loadCandidates();
-      loadOverview();
+      await Promise.all([loadCandidates(), loadOverview()]);
     } else {
       toast(d.error || "Could not add candidate.");
     }
