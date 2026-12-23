@@ -58,7 +58,15 @@ async function showAdmin() {
   $("adminNav").hidden = false;
   $("logoutBtn").hidden = false;
   await Promise.all([loadOverview(), loadJobs()]);
-  await runSearch();
+  resetSearchState();
+}
+
+function resetSearchState() {
+  $("timingRow").innerHTML = "";
+  $("rescuedBadge").textContent = "Ready";
+  $("likeBadge").textContent = "Ready";
+  $("semanticResults").innerHTML = `<div class="alert alert-info">Enter a concept query or choose a job role, then click <strong>Run Semantic Search</strong>.</div>`;
+  $("likeResults").innerHTML = `<div class="alert alert-info">Click <strong>Run Semantic Search</strong> to compare with literal SQL <code>LIKE</code>.</div>`;
 }
 
 async function loadOverview() {
@@ -409,7 +417,9 @@ $("runSearchBtn").addEventListener("click", runSearch);
 $("sJob").addEventListener("change", () => {
   const j = cachedJobs.find((x) => String(x.job_id) === $("sJob").value);
   if (j) { $("sQuery").value = j.title; $("sGpa").value = j.min_gpa; }
-  runSearch();
+});
+$("sQuery").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); runSearch(); }
 });
 $("openAddCandBtn").addEventListener("click", openAddCandidateModal);
 if ($("heroAddCandBtn")) $("heroAddCandBtn").addEventListener("click", openAddCandidateModal);
