@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -36,10 +37,13 @@ class BlobSQLiteSync:
         self.enabled = bool(self.token and self.store_id)
         self._etag: Optional[str] = None
         self.last_error: Optional[str] = None
+        self.last_pull_status: Optional[int] = None
+        self.last_push_status: Optional[int] = None
 
     @property
     def _get_url(self) -> str:
-        return f"https://{self.store_id}.private.blob.vercel-storage.com/{BLOB_KEY}"
+        # Bypass CDN/edge caching on overwritten SQLite snapshots
+        return f"https://{self.store_id}.private.blob.vercel-storage.com/{BLOB_KEY}?_={time.time_ns()}"
 
     def _auth_headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self.token}"}
@@ -51,12 +55,17 @@ class BlobSQLiteSync:
         """
         if not self.enabled:
             return False
-        headers = self._auth_headers()
+        headers = {
+            **self._auth_headers(),
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+        }
         if not force and self._etag and self.local_path.exists():
             headers["If-None-Match"] = self._etag
         try:
             with httpx.Client(timeout=15.0, follow_redirects=True) as client:
                 resp = client.get(self._get_url, headers=headers)
+            self.last_pull_status = resp.status_code
             if resp.status_code == 304:
                 self.last_error = None
                 return False
@@ -85,7 +94,7 @@ class BlobSQLiteSync:
             return False
 
     def push(self) -> bool:
-        """Upload local SQLite DB to Vercel Blob (overwrite in place)."""
+        """Upload local SQLite DB to Vercel Blob (overwrite in place with zero cache)."""
         if not self.enabled or not self.local_path.exists():
             return False
         headers = {
@@ -94,17 +103,19 @@ class BlobSQLiteSync:
             "x-vercel-blob-access": "private",
             "x-add-random-suffix": "0",
             "x-allow-overwrite": "1",
+            "x-cache-control-max-age": "0",
             "Content-Type": "application/octet-stream",
         }
         try:
             data = self.local_path.read_bytes()
             with httpx.Client(timeout=20.0) as client:
                 resp = client.put(PUT_ENDPOINT, content=data, headers=headers)
+            self.last_push_status = resp.status_code
             if resp.status_code not in (200, 201):
                 self.last_error = f"PUT {resp.status_code}: {resp.text[:200]}"
                 logger.warning("Blob push failed: %s", self.last_error)
                 return False
-            # Clear cached etag so next pull refreshes cleanly
+            # Clear cached etag so subsequent reads verify against the latest blob
             self._etag = None
             self.last_error = None
             return True

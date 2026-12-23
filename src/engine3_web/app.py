@@ -155,8 +155,9 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             or path == "/api/datasets/seed"
         )
         if is_api and blob_sync.enabled and not path.startswith("/api/admin/"):
-            blob_sync.pull_if_newer()
-            db._init_schema()
+            updated = blob_sync.pull_if_newer(force=True)
+            if updated:
+                db._init_schema()
         response = await call_next(request)
         if is_write and response.status_code < 400 and blob_sync.enabled:
             blob_sync.push()
@@ -247,6 +248,8 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "candidates": db.count_candidates(),
             "jobs": db.count_jobs(),
             "persistent_storage": blob_sync.enabled,
+            "last_pull_status": blob_sync.last_pull_status,
+            "last_push_status": blob_sync.last_push_status,
             "storage_error": blob_sync.last_error,
         }
 
