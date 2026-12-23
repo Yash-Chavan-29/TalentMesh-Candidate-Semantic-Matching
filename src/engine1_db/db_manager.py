@@ -217,7 +217,7 @@ class DatabaseManager:
         ORDER BY RANDOM() to prove T2-02 / AC-12 DB-order independence.
         """
         query = (
-            "SELECT candidate_id, name, branch, skills, summary, gpa, graduation_year, embedding "
+            "SELECT candidate_id, name, branch, email, skills, summary, gpa, graduation_year, embedding "
             "FROM candidate"
         )
         params: List[Any] = []

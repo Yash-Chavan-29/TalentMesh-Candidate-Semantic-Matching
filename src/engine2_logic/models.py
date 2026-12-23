@@ -140,6 +140,7 @@ class RankedCandidate:
     matched_concepts: List[str] = field(default_factory=list)
     db_row_position: int = 0
     found_by_like: bool = False
+    email: str = ""
 
 
 @dataclass(frozen=True)

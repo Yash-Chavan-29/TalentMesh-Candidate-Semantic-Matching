@@ -120,6 +120,7 @@ class CandidateRanker:
             like_ids = {int(r["candidate_id"]) for r in like_rows}
 
         query_concepts = set(self.embedder.explain_concepts(effective_query, top_n=4))
+        email_by_id = {int(r["candidate_id"]): str(r.get("email") or "") for r in rows}
         ranked_results: List[Dict[str, Any]] = []
         for idx, item in enumerate(ordered_items, start=1):
             cand_concepts = self.embedder.explain_concepts(f"{item.skills} {item.summary}", top_n=3)
@@ -139,6 +140,7 @@ class CandidateRanker:
                 matched_concepts=shared,
                 db_row_position=item.db_row_position,
                 found_by_like=item.candidate_id in like_ids,
+                email=email_by_id.get(item.candidate_id, ""),
             )
             ranked_results.append(rc.__dict__)
 

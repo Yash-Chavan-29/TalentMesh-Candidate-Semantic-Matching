@@ -109,7 +109,7 @@ async function runSearch() {
   ].map((s) => `<span class="chip">${s}</span>`).join("");
 
   const sem = d.results || [];
-  const like = (d.baseline && d.baseline.like_results) || d.like_results || [];
+  const like = d.like_baseline || (d.baseline && d.baseline.like_results) || d.like_results || [];
   const likeIds = new Set(like.map((r) => r.candidate_id));
   const rescued = sem.filter((r) => !likeIds.has(r.candidate_id)).length;
   $("rescuedBadge").textContent = `${rescued} rescued`;
@@ -127,10 +127,14 @@ async function runSearch() {
           </div>
           <div class="hint" style="margin-top:4px;">${esc(r.branch)} · ${r.graduation_year} · CGPA ${Number(r.gpa).toFixed(2)}</div>
           <div style="font-size:12.5px;margin-top:4px;">${esc(r.skills)}</div>
+          ${r.email ? `<div style="margin-top:6px;font-size:12px;"><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Opportunity via TalentMesh")}">${esc(r.email)}</a></div>` : ""}
         </div>
-        <div style="text-align:right;">
-          <div class="match-score">${r.similarity_pct}%</div>
-          <div class="hint" style="font-family:var(--mono);">${Number(r.score_4dp).toFixed(4)}</div>
+        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <div>
+            <div class="match-score">${r.similarity_pct}%</div>
+            <div class="hint" style="font-family:var(--mono);">${Number(r.score_4dp).toFixed(4)}</div>
+          </div>
+          ${r.email ? `<a class="btn btn-secondary btn-sm" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Opportunity via TalentMesh")}">Contact</a>` : `<button type="button" class="btn btn-secondary btn-sm" onclick="viewCand(${r.candidate_id})">View</button>`}
         </div>
       </div>`).join("")
     : `<div class="alert alert-info">No matches found (${esc(d.empty_state || "empty")}).</div>`;
@@ -160,7 +164,10 @@ async function loadCandidates() {
           ${esc(c.name)}
           ${c.is_synthetic === 0 ? `<span class="badge badge-blue">User</span>` : ""}
         </div>
-        <div class="hint">${esc(c.headline || c.branch)}${c.email ? ` · ${esc(c.email)}` : ""}</div>
+        <div class="hint">${esc(c.headline || c.branch)}</div>
+      </td>
+      <td style="white-space:nowrap;">
+        ${c.email ? `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Opportunity via TalentMesh")}">${esc(c.email)}</a>` : `<span class="hint">—</span>`}
       </td>
       <td>${Number(c.gpa).toFixed(2)}</td>
       <td>${c.graduation_year}</td>
@@ -184,7 +191,7 @@ window.viewCand = async (id) => {
       ${c.experience_months ? `<span class="badge badge-muted">${c.experience_months} mo exp</span>` : ""}
     </div>
     ${c.headline ? `<p><strong>Headline:</strong> ${esc(c.headline)}</p>` : ""}
-    ${c.email ? `<p><strong>Email:</strong> ${esc(c.email)}</p>` : ""}
+    ${c.email ? `<p><strong>Email:</strong> <a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Opportunity via TalentMesh")}">${esc(c.email)}</a></p>` : `<p><strong>Email:</strong> <span class="hint">Not provided</span></p>`}
     <p><strong>Core Skills:</strong> ${esc(c.skills)}</p>
     ${c.languages ? `<p><strong>Languages:</strong> ${esc(c.languages)}</p>` : ""}
     ${c.frameworks ? `<p><strong>Frameworks &amp; Tools:</strong> ${esc(c.frameworks)}</p>` : ""}
@@ -192,6 +199,7 @@ window.viewCand = async (id) => {
     ${c.certifications ? `<p><strong>Certifications:</strong> ${esc(c.certifications)}</p>` : ""}
     ${c.summary ? `<p><strong>Summary:</strong> ${esc(c.summary)}</p>` : ""}
     ${c.portfolio_url ? `<p><strong>Portfolio:</strong> <a href="${esc(c.portfolio_url)}" target="_blank" rel="noopener">${esc(c.portfolio_url)}</a></p>` : ""}
+    ${c.email ? `<div class="btn-row"><a class="btn btn-primary btn-sm" href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Opportunity via TalentMesh")}">Contact Candidate</a></div>` : ""}
   `);
 };
 
