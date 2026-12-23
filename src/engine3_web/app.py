@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import os
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -16,7 +18,25 @@ from src.engine1_db.synthetic_generator import generate_candidates, generate_job
 from src.engine2_logic.embedder import Embedder
 from src.engine2_logic.models import Candidate, DomainError, JobPosting, ValidationError
 from src.engine2_logic.ranker import CandidateRanker
+from src.engine2_logic.scorer import CosineScorer
 from src.engine4_tests.benchmark_runner import BenchmarkRunner
+
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "talentmesh2026")
+SESSION_SECRET = os.environ.get("SESSION_SECRET", "talentmesh-local-hmac-key-v1")
+
+
+def _sign_admin_token(username: str) -> str:
+    sig = hmac.new(SESSION_SECRET.encode("utf-8"), username.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{username}.{sig}"
+
+
+def _verify_admin_token(token: Optional[str]) -> bool:
+    if not token or "." not in token:
+        return False
+    username, sig = token.split(".", 1)
+    expected = hmac.new(SESSION_SECRET.encode("utf-8"), username.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, expected) and username == ADMIN_USERNAME
 
 
 WEB_DIR = Path(__file__).resolve().parent
@@ -38,13 +58,39 @@ class SearchPayload(BaseModel):
 
 
 class CandidatePayload(BaseModel):
-    candidate_id: int
+    candidate_id: Optional[int] = None
     name: str
     branch: str = "B.Tech CSE"
     skills: str
     summary: str = ""
     gpa: float
-    graduation_year: int
+    graduation_year: int = 2026
+    email: str = ""
+    headline: str = ""
+    languages: str = ""
+    frameworks: str = ""
+    projects: str = ""
+    certifications: str = ""
+    experience_months: int = 0
+    portfolio_url: str = ""
+    is_synthetic: int = 0
+
+
+class AdminLoginPayload(BaseModel):
+    username: str
+    password: str
+
+
+class UserMatchJobsPayload(BaseModel):
+    candidate_id: Optional[int] = None
+    skills: str = ""
+    headline: str = ""
+    languages: str = ""
+    frameworks: str = ""
+    projects: str = ""
+    certifications: str = ""
+    summary: str = ""
+    gpa: float = 0.0
 
 
 class JobPayload(BaseModel):
@@ -96,6 +142,70 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
     async def root_page() -> FileResponse:
         return FileResponse(STATIC_DIR / "index.html")
 
+    @app.get("/admin")
+    async def admin_page() -> FileResponse:
+        return FileResponse(STATIC_DIR / "admin.html")
+
+    @app.post("/api/admin/login")
+    async def admin_login(payload: AdminLoginPayload) -> JSONResponse:
+        if payload.username.strip() != ADMIN_USERNAME or payload.password != ADMIN_PASSWORD:
+            return JSONResponse(status_code=401, content={"error": "Invalid admin username or password."})
+        token = _sign_admin_token(ADMIN_USERNAME)
+        resp = JSONResponse({"authenticated": True, "username": ADMIN_USERNAME, "role": "admin"})
+        resp.set_cookie("tm_admin", token, httponly=True, samesite="lax", max_age=86400 * 7)
+        return resp
+
+    @app.post("/api/admin/logout")
+    async def admin_logout() -> JSONResponse:
+        resp = JSONResponse({"authenticated": False})
+        resp.delete_cookie("tm_admin")
+        return resp
+
+    @app.get("/api/admin/session")
+    async def admin_session(request: Request) -> Dict[str, Any]:
+        token = request.cookies.get("tm_admin") or request.headers.get("X-Admin-Token")
+        authed = _verify_admin_token(token)
+        return {"authenticated": authed, "username": ADMIN_USERNAME if authed else None}
+
+    @app.post("/api/user/match-jobs")
+    async def match_jobs_for_user(payload: UserMatchJobsPayload) -> Dict[str, Any]:
+        if payload.candidate_id is not None:
+            c = db.get_candidate(payload.candidate_id)
+            profile_text = c.to_embedding_text()
+            gpa = c.gpa
+        else:
+            temp_parts = [f"Skills: {payload.skills.strip()}."]
+            if payload.headline.strip(): temp_parts.append(f"Role: {payload.headline.strip()}.")
+            if payload.languages.strip(): temp_parts.append(f"Languages: {payload.languages.strip()}.")
+            if payload.frameworks.strip(): temp_parts.append(f"Frameworks: {payload.frameworks.strip()}.")
+            if payload.projects.strip(): temp_parts.append(f"Projects: {payload.projects.strip()}.")
+            if payload.certifications.strip(): temp_parts.append(f"Certifications: {payload.certifications.strip()}.")
+            if payload.summary.strip(): temp_parts.append(f"Summary: {payload.summary.strip()}")
+            profile_text = " ".join(temp_parts).strip()
+            gpa = float(payload.gpa or 0.0)
+        if not profile_text or profile_text == "Skills: .":
+            raise ValidationError("Please provide skills or technical details to match jobs.")
+        user_vec = embedder.encode(profile_text)
+        jobs = db.fetch_jobs()
+        matches = []
+        for j in jobs:
+            j_vec = embedder.decode_bytes(j["embedding"])
+            raw = CosineScorer.cosine_manual(user_vec, j_vec)
+            score_4dp = round(raw, 4)
+            matches.append({
+                "job_id": j["job_id"],
+                "title": j["title"],
+                "department": j["department"],
+                "required_skills": j["required_skills"],
+                "description": j["description"],
+                "min_gpa": j["min_gpa"],
+                "eligible": gpa >= float(j["min_gpa"]),
+                "score_4dp": score_4dp,
+                "similarity_pct": round(score_4dp * 100.0, 1),
+            })
+        matches.sort(key=lambda m: (not m["eligible"], -m["score_4dp"], m["job_id"]))
+        return {"matches": matches}
+
     @app.get("/api/health")
     async def health() -> Dict[str, Any]:
         return {
@@ -141,22 +251,40 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "summary": c.summary,
             "gpa": c.gpa,
             "graduation_year": c.graduation_year,
+            "email": c.email,
+            "headline": c.headline,
+            "languages": c.languages,
+            "frameworks": c.frameworks,
+            "projects": c.projects,
+            "certifications": c.certifications,
+            "experience_months": c.experience_months,
+            "portfolio_url": c.portfolio_url,
+            "is_synthetic": c.is_synthetic,
             "embedding_dim": c.embedding_dim,
             "created_at": c.created_at,
         }
 
     @app.post("/api/candidates", status_code=201)
     async def create_candidate(payload: CandidatePayload) -> Dict[str, Any]:
+        cid = int(payload.candidate_id) if payload.candidate_id is not None else db.next_candidate_id()
         temp = Candidate(
-            candidate_id=payload.candidate_id,
+            candidate_id=cid,
             name=payload.name,
             branch=payload.branch,
             skills=payload.skills,
             summary=payload.summary,
             gpa=payload.gpa,
             graduation_year=payload.graduation_year,
+            email=payload.email,
+            headline=payload.headline,
+            languages=payload.languages,
+            frameworks=payload.frameworks,
+            projects=payload.projects,
+            certifications=payload.certifications,
+            experience_months=payload.experience_months,
+            portfolio_url=payload.portfolio_url,
             embedding_dim=embedder.dim,
-            is_synthetic=1,
+            is_synthetic=int(payload.is_synthetic),
         )
         temp.validate()
         blob = embedder.encode_to_bytes(temp.to_embedding_text())
@@ -169,9 +297,17 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
                 summary=temp.summary,
                 gpa=temp.gpa,
                 graduation_year=temp.graduation_year,
+                email=temp.email,
+                headline=temp.headline,
+                languages=temp.languages,
+                frameworks=temp.frameworks,
+                projects=temp.projects,
+                certifications=temp.certifications,
+                experience_months=temp.experience_months,
+                portfolio_url=temp.portfolio_url,
                 embedding=blob,
                 embedding_dim=embedder.dim,
-                is_synthetic=1,
+                is_synthetic=temp.is_synthetic,
             )
         )
         return {
@@ -179,11 +315,12 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             "candidate_id": saved.candidate_id,
             "name": saved.name,
             "embedding_dim": saved.embedding_dim,
+            "concepts": embedder.explain_concepts(saved.to_embedding_text(), top_n=4),
         }
 
     @app.put("/api/candidates/{candidate_id}")
     async def update_candidate(candidate_id: int, payload: CandidatePayload) -> Dict[str, Any]:
-        if candidate_id != payload.candidate_id:
+        if payload.candidate_id is not None and candidate_id != payload.candidate_id:
             raise ValidationError("Path candidate_id must match payload candidate_id.")
         temp = Candidate(
             candidate_id=candidate_id,
@@ -193,8 +330,16 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             summary=payload.summary,
             gpa=payload.gpa,
             graduation_year=payload.graduation_year,
+            email=payload.email,
+            headline=payload.headline,
+            languages=payload.languages,
+            frameworks=payload.frameworks,
+            projects=payload.projects,
+            certifications=payload.certifications,
+            experience_months=payload.experience_months,
+            portfolio_url=payload.portfolio_url,
             embedding_dim=embedder.dim,
-            is_synthetic=1,
+            is_synthetic=int(payload.is_synthetic),
         )
         temp.validate()
         blob = embedder.encode_to_bytes(temp.to_embedding_text())
@@ -207,9 +352,17 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
                 summary=temp.summary,
                 gpa=temp.gpa,
                 graduation_year=temp.graduation_year,
+                email=temp.email,
+                headline=temp.headline,
+                languages=temp.languages,
+                frameworks=temp.frameworks,
+                projects=temp.projects,
+                certifications=temp.certifications,
+                experience_months=temp.experience_months,
+                portfolio_url=temp.portfolio_url,
                 embedding=blob,
                 embedding_dim=embedder.dim,
-                is_synthetic=1,
+                is_synthetic=temp.is_synthetic,
             )
         )
         return {

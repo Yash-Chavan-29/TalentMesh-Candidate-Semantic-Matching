@@ -1,4 +1,6 @@
-﻿cbb258a docs: fix topk_heap.py snippet, disclose embedder substring bug & 16-list scope, clarify cosine_manual trace
+﻿a9709d6 feat: Apple-clean User & Admin portals, detailed candidate profiles, auto-ID fix, HMAC admin auth
+1fc6aa1 docs: add 50s live TalentMesh presentation demo video and SRT subtitles
+0f1b63d docs: fix topk_heap.py snippet, disclose embedder substring bug & 16-list scope, clarify cosine_manual trace
 5b0eae0 docs: add exact-template Mini_Project_Report_01FE24BCA030.docx/.pdf and clean up obsolete files
 dbccb02 docs: add individual Engine 1-4 Gate 0-4 dossiers and 9-chapter Mini Project Final Report
 57fca9d docs: expand Gate4_Final_Project_Report.pdf to full 7-chapter + Appendices A-C report
@@ -16,5 +18,3 @@ d6880a6 chore: consolidate Gate 2-4 into single KLE-branded PDF per Gate and cle
 55d9302 docs: refresh 04_Git_Log.txt
 435ea26 docs: upgrade Gate 2-4 PDFs and Final_Project_Report.pdf with official KLE logo and full chapter structure
 356c172 docs: refresh 04_Git_Log.txt
-3624563 docs: export university-formatted PDF and XLSX deliverables for Gates 2, 3, and 4
-952f645 docs: update 04_Git_Log.txt

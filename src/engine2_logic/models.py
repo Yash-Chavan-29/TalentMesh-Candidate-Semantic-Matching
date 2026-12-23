@@ -47,6 +47,14 @@ class Candidate:
     gpa: float
     graduation_year: int
     branch: str = "B.Tech CSE"
+    email: str = ""
+    headline: str = ""
+    languages: str = ""
+    frameworks: str = ""
+    projects: str = ""
+    certifications: str = ""
+    experience_months: int = 0
+    portfolio_url: str = ""
     embedding: Optional[bytes] = None
     embedding_dim: int = 128
     is_synthetic: int = 1
@@ -63,9 +71,23 @@ class Candidate:
             raise ValidationError("GPA must be between 0.0 and 10.0.")
         if self.graduation_year is None or not (2000 <= int(self.graduation_year) <= 2040):
             raise ValidationError("graduation_year must be between 2000 and 2040.")
+        if self.experience_months is not None and int(self.experience_months) < 0:
+            raise ValidationError("experience_months cannot be negative.")
 
     def to_embedding_text(self) -> str:
-        return f"Skills: {self.skills.strip()}. Summary: {self.summary.strip()}"
+        parts = [f"Skills: {self.skills.strip()}."]
+        if self.headline.strip():
+            parts.append(f"Role: {self.headline.strip()}.")
+        if self.languages.strip():
+            parts.append(f"Languages: {self.languages.strip()}.")
+        if self.frameworks.strip():
+            parts.append(f"Frameworks: {self.frameworks.strip()}.")
+        if self.projects.strip():
+            parts.append(f"Projects: {self.projects.strip()}.")
+        if self.certifications.strip():
+            parts.append(f"Certifications: {self.certifications.strip()}.")
+        parts.append(f"Summary: {self.summary.strip()}")
+        return " ".join(parts)
 
 
 @dataclass(frozen=True)

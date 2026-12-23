@@ -240,20 +240,64 @@ def test_twenty_query_evaluation_accuracy_above_80_percent(env) -> None:
 
 
 def test_frontend_static_assets_and_overview_endpoint(env) -> None:
-    """Engine 3 UI smoke check: HTML, CSS, JS, and /api/overview serve cleanly."""
+    """Engine 3 UI smoke check: User & Admin HTML, Apple CSS, JS, and /api/overview serve cleanly."""
     _, client, _, _, _ = env
     html_resp = client.get("/")
     assert html_resp.status_code == 200
     assert "TalentMesh" in html_resp.text
-    assert 'data-theme="dark"' in html_resp.text
+    assert 'data-theme="light"' in html_resp.text
 
-    assert client.get("/static/styles.css").status_code == 200
-    assert client.get("/static/app.js").status_code == 200
+    admin_resp = client.get("/admin")
+    assert admin_resp.status_code == 200
+    assert "Admin Console" in admin_resp.text
+
+    assert client.get("/static/apple.css").status_code == 200
+    assert client.get("/static/user.js").status_code == 200
+    assert client.get("/static/admin.js").status_code == 200
 
     ov = client.get("/api/overview")
     assert ov.status_code == 200
     assert ov.json()["total_candidates"] == 100
     assert ov.json()["total_jobs"] == 8
+
+
+def test_user_detailed_profile_auto_id_and_admin_auth(env) -> None:
+    """Verify User detailed profile auto-ID creation, top listing, job matching, and Admin login."""
+    _, client, _, _, _ = env
+    assert client.get("/api/admin/session").json()["authenticated"] is False
+    assert client.post("/api/admin/login", json={"username": "admin", "password": "wrong"}).status_code == 401
+    assert client.post("/api/admin/login", json={"username": "admin", "password": "talentmesh2026"}).status_code == 200
+    assert client.get("/api/admin/session").json()["authenticated"] is True
+
+    r = client.post(
+        "/api/candidates",
+        json={
+            "name": "Riya Deshmukh",
+            "email": "riya@kletech.ac.in",
+            "branch": "BCA",
+            "gpa": 9.1,
+            "graduation_year": 2026,
+            "experience_months": 6,
+            "headline": "Backend JavaScript Developer",
+            "skills": "Node.js, Express, REST API, PostgreSQL",
+            "languages": "JavaScript, Python, SQL",
+            "frameworks": "Express, FastAPI, Docker",
+            "projects": "Campus placement API with JWT",
+            "certifications": "AWS Cloud Practitioner",
+            "portfolio_url": "https://github.com/riya-dev",
+            "summary": "Focused on reliable backend APIs.",
+            "is_synthetic": 0,
+        },
+    )
+    assert r.status_code == 201
+    cid = r.json()["candidate_id"]
+    top_cand = client.get("/api/candidates?limit=10").json()["items"][0]
+    assert top_cand["candidate_id"] == cid
+    assert top_cand["headline"] == "Backend JavaScript Developer"
+
+    mr = client.post("/api/user/match-jobs", json={"candidate_id": cid})
+    assert mr.status_code == 200
+    assert len(mr.json()["matches"]) == 8
 
 
 def test_realtime_delete_candidate_and_job(env) -> None:

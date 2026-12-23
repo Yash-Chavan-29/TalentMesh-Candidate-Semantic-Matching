@@ -45,6 +45,20 @@ class DatabaseManager:
         schema_sql = (ENGINE1_DIR / "schema.sql").read_text(encoding="utf-8")
         with self._connect() as conn:
             conn.executescript(schema_sql)
+            existing = {r["name"] for r in conn.execute("PRAGMA table_info(candidate);").fetchall()}
+            migrations = [
+                ("email", "TEXT NOT NULL DEFAULT ''"),
+                ("headline", "TEXT NOT NULL DEFAULT ''"),
+                ("languages", "TEXT NOT NULL DEFAULT ''"),
+                ("frameworks", "TEXT NOT NULL DEFAULT ''"),
+                ("projects", "TEXT NOT NULL DEFAULT ''"),
+                ("certifications", "TEXT NOT NULL DEFAULT ''"),
+                ("experience_months", "INTEGER NOT NULL DEFAULT 0"),
+                ("portfolio_url", "TEXT NOT NULL DEFAULT ''"),
+            ]
+            for col, col_def in migrations:
+                if col not in existing:
+                    conn.execute(f"ALTER TABLE candidate ADD COLUMN {col} {col_def};")
 
     # ------------------------------------------------------------------
     # Index management (for T2-03 100 vs 10,000 benchmarking)
@@ -74,6 +88,11 @@ class DatabaseManager:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM candidate;").fetchone()
         return int(row["cnt"])
 
+    def next_candidate_id(self) -> int:
+        with self._connect() as conn:
+            row = conn.execute("SELECT COALESCE(MAX(candidate_id), 100) AS max_id FROM candidate;").fetchone()
+        return max(101, int(row["max_id"]) + 1)
+
     def create_candidate(self, cand: Candidate) -> Candidate:
         cand.validate()
         if not cand.embedding:
@@ -85,9 +104,11 @@ class DatabaseManager:
                     """
                     INSERT INTO candidate (
                         candidate_id, name, branch, skills, summary,
-                        gpa, graduation_year, embedding, embedding_dim, is_synthetic
+                        gpa, graduation_year, email, headline, languages,
+                        frameworks, projects, certifications, experience_months,
+                        portfolio_url, embedding, embedding_dim, is_synthetic
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                     """,
                     (
                         int(cand.candidate_id),
@@ -97,6 +118,14 @@ class DatabaseManager:
                         cand.summary.strip(),
                         float(cand.gpa),
                         int(cand.graduation_year),
+                        (cand.email or "").strip(),
+                        (cand.headline or "").strip(),
+                        (cand.languages or "").strip(),
+                        (cand.frameworks or "").strip(),
+                        (cand.projects or "").strip(),
+                        (cand.certifications or "").strip(),
+                        int(cand.experience_months or 0),
+                        (cand.portfolio_url or "").strip(),
                         cand.embedding,
                         int(cand.embedding_dim),
                         int(cand.is_synthetic),
@@ -119,7 +148,9 @@ class DatabaseManager:
                 """
                 UPDATE candidate
                 SET name = ?, branch = ?, skills = ?, summary = ?,
-                    gpa = ?, graduation_year = ?, embedding = ?, embedding_dim = ?
+                    gpa = ?, graduation_year = ?, email = ?, headline = ?,
+                    languages = ?, frameworks = ?, projects = ?, certifications = ?,
+                    experience_months = ?, portfolio_url = ?, embedding = ?, embedding_dim = ?
                 WHERE candidate_id = ?;
                 """,
                 (
@@ -129,6 +160,14 @@ class DatabaseManager:
                     cand.summary.strip(),
                     float(cand.gpa),
                     int(cand.graduation_year),
+                    (cand.email or "").strip(),
+                    (cand.headline or "").strip(),
+                    (cand.languages or "").strip(),
+                    (cand.frameworks or "").strip(),
+                    (cand.projects or "").strip(),
+                    (cand.certifications or "").strip(),
+                    int(cand.experience_months or 0),
+                    (cand.portfolio_url or "").strip(),
                     cand.embedding,
                     int(cand.embedding_dim),
                     int(cand.candidate_id),
@@ -156,14 +195,17 @@ class DatabaseManager:
 
     def list_candidates(self, limit: int = 100, offset: int = 0, min_gpa: Optional[float] = None) -> List[Dict[str, Any]]:
         query = (
-            "SELECT candidate_id, name, branch, skills, summary, gpa, graduation_year, embedding_dim, is_synthetic, created_at "
+            "SELECT candidate_id, name, branch, skills, summary, gpa, graduation_year, "
+            "email, headline, languages, frameworks, projects, certifications, experience_months, portfolio_url, "
+            "embedding_dim, is_synthetic, created_at "
             "FROM candidate"
         )
         params: List[Any] = []
         if min_gpa is not None and float(min_gpa) > 0.0:
             query += " WHERE gpa >= ?"
             params.append(float(min_gpa))
-        query += " ORDER BY candidate_id ASC LIMIT ? OFFSET ?;"
+        # Always surface newly added real user profiles first
+        query += " ORDER BY is_synthetic ASC, candidate_id DESC LIMIT ? OFFSET ?;"
         params.extend([int(limit), int(offset)])
         with self._connect() as conn:
             rows = conn.execute(query, params).fetchall()
@@ -247,6 +289,14 @@ class DatabaseManager:
         with self._connect() as conn:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM job_posting;").fetchone()
         return int(row["cnt"])
+
+    def fetch_jobs(self) -> List[Dict[str, Any]]:
+        """Fetch all job postings including embedding BLOBs for User->Job semantic matching."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT job_id, title, department, required_skills, description, min_gpa, embedding FROM job_posting ORDER BY job_id ASC;"
+            ).fetchall()
+        return [dict(r) for r in rows]
 
     def create_job(self, job: JobPosting) -> JobPosting:
         job.validate()
@@ -436,6 +486,7 @@ class DatabaseManager:
 
     @staticmethod
     def _row_to_candidate(row: sqlite3.Row) -> Candidate:
+        keys = set(row.keys())
         return Candidate(
             candidate_id=int(row["candidate_id"]),
             name=str(row["name"]),
@@ -444,6 +495,14 @@ class DatabaseManager:
             summary=str(row["summary"]),
             gpa=float(row["gpa"]),
             graduation_year=int(row["graduation_year"]),
+            email=str(row["email"]) if "email" in keys else "",
+            headline=str(row["headline"]) if "headline" in keys else "",
+            languages=str(row["languages"]) if "languages" in keys else "",
+            frameworks=str(row["frameworks"]) if "frameworks" in keys else "",
+            projects=str(row["projects"]) if "projects" in keys else "",
+            certifications=str(row["certifications"]) if "certifications" in keys else "",
+            experience_months=int(row["experience_months"]) if "experience_months" in keys and row["experience_months"] is not None else 0,
+            portfolio_url=str(row["portfolio_url"]) if "portfolio_url" in keys else "",
             embedding=bytes(row["embedding"]),
             embedding_dim=int(row["embedding_dim"]),
             is_synthetic=int(row["is_synthetic"]),
