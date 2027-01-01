@@ -153,6 +153,7 @@ def create_app(db_path: Optional[str | Path] = None, seed_count: int = 100, auto
             path.startswith("/api/candidates")
             or path.startswith("/api/jobs")
             or path == "/api/datasets/seed"
+            or path == "/api/benchmark/run"
         )
         if is_api and blob_sync.enabled and not path.startswith("/api/admin/"):
             updated = blob_sync.pull_if_newer(force=True)

@@ -251,17 +251,35 @@ class DatabaseManager:
             rows = conn.execute(sql, params).fetchall()
         return [dict(r) for r in rows]
 
+    def export_candidates(self, only_real: bool = False) -> List[Candidate]:
+        """Export full Candidate records (used to restore real profiles across benchmarks)."""
+        sql = "SELECT * FROM candidate"
+        if only_real:
+            sql += " WHERE is_synthetic = 0"
+        sql += " ORDER BY candidate_id ASC;"
+        with self._connect() as conn:
+            rows = conn.execute(sql).fetchall()
+        return [self._row_to_candidate(r) for r in rows]
+
     def bulk_replace_candidates(self, candidates: List[Candidate]) -> int:
-        """Atomically replace candidate table contents with a fresh synthetic dataset."""
+        """Atomically replace candidate table contents with a supplied candidate list."""
         payload = [
             (
                 int(c.candidate_id),
                 c.name.strip(),
-                c.branch.strip(),
+                c.branch.strip() or "B.Tech CSE",
                 c.skills.strip(),
                 c.summary.strip(),
                 float(c.gpa),
                 int(c.graduation_year),
+                (c.email or "").strip(),
+                (c.headline or "").strip(),
+                (c.languages or "").strip(),
+                (c.frameworks or "").strip(),
+                (c.projects or "").strip(),
+                (c.certifications or "").strip(),
+                int(c.experience_months or 0),
+                (c.portfolio_url or "").strip(),
                 c.embedding,
                 int(c.embedding_dim),
                 int(c.is_synthetic),
@@ -274,9 +292,11 @@ class DatabaseManager:
                 """
                 INSERT INTO candidate (
                     candidate_id, name, branch, skills, summary,
-                    gpa, graduation_year, embedding, embedding_dim, is_synthetic
+                    gpa, graduation_year, email, headline, languages,
+                    frameworks, projects, certifications, experience_months,
+                    portfolio_url, embedding, embedding_dim, is_synthetic
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 payload,
             )

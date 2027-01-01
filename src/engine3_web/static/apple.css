@@ -1060,6 +1060,38 @@ tr:hover td { background: var(--bg-alt); }
   border: 1px solid var(--border-subtle);
   color: var(--ink-secondary);
 }
+.demo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+.demo-strip-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-right: 4px;
+}
+.demo-pill {
+  background: var(--bg-alt);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.demo-pill:hover {
+  background: var(--bg-warm);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
 
 /* Toast */
 .toast {

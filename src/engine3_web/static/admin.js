@@ -140,14 +140,20 @@ async function runSearch() {
     : `<div class="alert alert-info">No matches found (${esc(d.empty_state || "empty")}).</div>`;
 
   $("likeResults").innerHTML = like.length
-    ? like.map((r, i) => `
+    ? `<div class="alert alert-info" style="margin-top:0;">SQL <code>LIKE</code> returned <strong>${like.length} rows</strong> in raw DB scan order (unranked by relevance or CGPA).</div>` +
+      like.map((r, i) => `
       <div class="match-item">
         <div>
-          <strong>#${i + 1} ${esc(r.name)}</strong> <span class="badge badge-muted">ID ${r.candidate_id}</span>
-          <div class="hint" style="margin-top:4px;">CGPA ${Number(r.gpa).toFixed(2)} · ${esc(r.skills)}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-muted">DB #${i + 1}</span>
+            <strong>${esc(r.name)}</strong>
+            <span class="badge badge-muted">ID ${r.candidate_id}</span>
+            <span class="badge badge-warn">CGPA ${Number(r.gpa).toFixed(2)}</span>
+          </div>
+          <div class="hint" style="margin-top:4px;">${esc(r.skills)}</div>
         </div>
       </div>`).join("")
-    : `<div class="alert alert-info">SQL <code>LIKE</code> returned <strong>0 rows</strong> due to vocabulary mismatch.</div>`;
+    : `<div class="alert alert-info">SQL <code>LIKE</code> returned <strong>0 rows</strong> because the exact phrase did not match literally in skills/summary. Try <strong>Machine Learning</strong>, <strong>Python</strong>, or <strong>Docker</strong> above to compare unsorted SQL rows.</div>`;
   loadOverview();
 }
 
@@ -421,6 +427,14 @@ initAdminMotion();
 $("modalCloseBtn").addEventListener("click", closeModal);
 $("modalBackdrop").addEventListener("click", (e) => { if (e.target === $("modalBackdrop")) closeModal(); });
 document.querySelectorAll(".nav-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.querySelectorAll(".demo-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    $("sJob").value = "";
+    $("sQuery").value = btn.dataset.demo || "";
+    $("sGpa").value = "0";
+    runSearch();
+  });
+});
 $("runSearchBtn").addEventListener("click", runSearch);
 $("sJob").addEventListener("change", () => {
   const j = cachedJobs.find((x) => String(x.job_id) === $("sJob").value);

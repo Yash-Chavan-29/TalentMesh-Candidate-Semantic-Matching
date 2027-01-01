@@ -29,6 +29,13 @@ class BenchmarkRunner:
         target_sizes = sizes or [100, 10000]
         original_rows = self.db.count_candidates()
         original_indexed = self.db.has_indexes()
+        saved_snapshot = []
+        saved_real = []
+        if restore_original and original_rows > 0:
+            if original_rows <= 500:
+                saved_snapshot = self.db.export_candidates(only_real=False)
+            else:
+                saved_real = self.db.export_candidates(only_real=True)
 
         # Pre-generate the largest synthetic set once to isolate search/query latency from data seeding
         max_size = max(target_sizes)
@@ -89,8 +96,12 @@ class BenchmarkRunner:
                 )
 
         if restore_original and original_rows > 0:
-            if original_rows != max_size:
-                self.db.bulk_replace_candidates(generate_candidates(original_rows, self.embedder, seed=42))
+            if saved_snapshot:
+                self.db.bulk_replace_candidates(saved_snapshot)
+            elif original_rows != max_size or saved_real:
+                synthetic_count = max(0, original_rows - len(saved_real))
+                restored = generate_candidates(synthetic_count, self.embedder, seed=42) + saved_real
+                self.db.bulk_replace_candidates(restored)
             if original_indexed:
                 self.db.apply_indexes()
             else:

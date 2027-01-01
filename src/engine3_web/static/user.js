@@ -196,6 +196,18 @@ function initMotion() {
 
 initTheme();
 initMotion();
+if ($("heroSampleBtn")) {
+  $("heroSampleBtn").addEventListener("click", () => {
+    $("uName").value = "Aarav Kulkarni";
+    $("uEmail").value = "aarav@kletech.ac.in";
+    $("uBranch").value = "B.Tech CSE";
+    $("uGpa").value = "8.85";
+    $("uYear").value = "2026";
+    $("uExp").value = "6";
+    $("uSkills").value = "Node.js, Express, REST API, PostgreSQL, Docker";
+    handlePreview();
+  });
+}
 $("profileForm").addEventListener("submit", handleSubmit);
 $("previewBtn").addEventListener("click", handlePreview);
 $("resetBtn").addEventListener("click", () => {
